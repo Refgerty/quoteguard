@@ -25,8 +25,8 @@ dependencies = []
 dev = ["pytest>=7.0"]
 
 [project.urls]
-Homepage = "https://github.com/dmytro-kravets/quoteguard"
-Issues = "https://github.com/dmytro-kravets/quoteguard/issues"
+Homepage = "https://github.com/Refgerty/quoteguard"
+Issues = "https://github.com/Refgerty/quoteguard/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
