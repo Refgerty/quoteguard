@@ -85,11 +85,41 @@ def test_judge_does_not_invent_evidence(call, judge_answer):
     assert report.ok, report.counts()
 ```
 
-JSON for pipelines that gate on it:
+From the command line, so it can gate a pipeline and not only a test. Exit code
+is 1 when any quote fails:
 
 ```bash
-python examples/demo.py --json   # exit code 1 when a quote fails
+python -m quoteguard \
+    --transcript examples/call.json \
+    --judge examples/judge_answer.txt \
+    --speaker customer
+
+python -m quoteguard --transcript call.json --speaker customer --json < answer.txt
 ```
+
+The transcript is a JSON array of turns:
+
+```json
+[{"speaker": "agent", "text": "..."}, {"speaker": "customer", "text": "..."}]
+```
+
+## Speed
+
+Cost is linear in transcript length and in the number of quotes. What matters is
+whether the constant is small enough to sit in a test suite. Measured with
+`bench/scale.py` on an M-series laptop, three quotes per run:
+
+| transcript | tokens | quotes | time |
+|---|---|---|---|
+| 40 turns | 452 | 3 | 5 ms |
+| 200 turns | 2,373 | 3 | 25 ms |
+| 1000 turns | 11,903 | 3 | 129 ms |
+| 4000 turns | 48,015 | 3 | 525 ms |
+
+A phone call is 300 to 2000 tokens, so a few milliseconds. The 48k row is there
+to show the slope, not because anyone quotes from a transcript that long. If you
+do, the window scan is the thing to replace with an n-gram index; the verdict
+logic above it does not change.
 
 ## How it decides
 

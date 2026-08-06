@@ -1,0 +1,12 @@
+[
+  {"speaker": "agent",    "text": "Guten Tag, mein Name ist Lena von der Musterwerkstatt."},
+  {"speaker": "customer", "text": "Ja bitte?"},
+  {"speaker": "agent",    "text": "Wir haben ein Angebot fuer Haushaltswaren, ein Set aus drei Tuechern."},
+  {"speaker": "customer", "text": "Ich habe eigentlich genug davon zu Hause."},
+  {"speaker": "agent",    "text": "Das Set kostet neunundsiebzig Euro inklusive Versand."},
+  {"speaker": "customer", "text": "Neh."},
+  {"speaker": "agent",    "text": "Darf ich Ihnen die Farben kurz nennen?"},
+  {"speaker": "customer", "text": "Meine Tochter regelt so etwas fuer mich."},
+  {"speaker": "agent",    "text": "Ich verstehe. Dann wuensche ich Ihnen einen schoenen Tag."},
+  {"speaker": "customer", "text": "Danke, ebenfalls."}
+]

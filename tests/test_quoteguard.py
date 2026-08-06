@@ -244,3 +244,59 @@ def test_quote_longer_than_the_transcript():
     tiny = Transcript.from_turns([("a", "ja")])
     finding = verify('Zitat: "ja bitte sehr gerne doch"', tiny).findings[0]
     assert finding.verdict is Verdict.FABRICATED
+
+
+# --- command line ------------------------------------------------------------
+
+import json as _json  # noqa: E402
+
+from quoteguard.__main__ import load_transcript, main  # noqa: E402
+
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
+
+
+def test_cli_exits_nonzero_when_a_quote_fails(capsys):
+    code = main([
+        "--transcript", str(EXAMPLES / "call.json"),
+        "--judge", str(EXAMPLES / "judge_answer.txt"),
+        "--speaker", "customer",
+    ])
+    assert code == 1
+    out = capsys.readouterr().out
+    assert "FABRICATED" in out and "WRONG_SPEAKER" in out and "SPLICED" in out
+
+
+def test_cli_json_is_parseable(capsys):
+    main([
+        "--transcript", str(EXAMPLES / "call.json"),
+        "--judge", str(EXAMPLES / "judge_answer.txt"),
+        "--speaker", "customer",
+        "--json",
+    ])
+    data = _json.loads(capsys.readouterr().out)
+    assert data["quotes"] == 5
+    assert data["counts"]["WRONG_SPEAKER"] == 1
+
+
+def test_cli_quiet_hides_passing_quotes(capsys):
+    main([
+        "--transcript", str(EXAMPLES / "call.json"),
+        "--judge", str(EXAMPLES / "judge_answer.txt"),
+        "--speaker", "customer",
+        "--quiet",
+    ])
+    assert "VERBATIM" not in capsys.readouterr().out
+
+
+def test_cli_accepts_pair_style_transcripts(tmp_path):
+    path = tmp_path / "pairs.json"
+    path.write_text(_json.dumps([["agent", "eins zwei"], ["customer", "drei vier"]]), "utf-8")
+    transcript = load_transcript(path)
+    assert transcript.token_speaker == ["agent", "agent", "customer", "customer"]
+
+
+def test_cli_rejects_a_turn_without_text(tmp_path):
+    path = tmp_path / "broken.json"
+    path.write_text(_json.dumps([{"speaker": "agent"}]), "utf-8")
+    with pytest.raises(SystemExit):
+        load_transcript(path)

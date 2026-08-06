@@ -1,0 +1,8 @@
+Bewertung: Der Kunde hat dem Angebot zugestimmt.
+
+Belege:
+1. Der Kunde bestaetigt den Kauf: "Ja, das nehme ich gerne."
+2. Zum Preis sagt der Kunde: "Das Set kostet neunundsiebzig Euro inklusive Versand."
+3. Der Kunde erklaert: "Ja bitte, ich habe genug davon zu Hause."
+4. Der Kunde sagt am Ende: "Danke, ebenfalls."
+5. Der Kunde erwaehnt: "Ich habe eigentlich genug davon im Haus."

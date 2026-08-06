@@ -23,3 +23,11 @@ jobs:
         run: pytest -q
       - name: Demo finds every planted defect
         run: python examples/demo.py || test $? -eq 1
+      - name: CLI gates on a failing quote
+        run: |
+          python -m quoteguard \
+            --transcript examples/call.json \
+            --judge examples/judge_answer.txt \
+            --speaker customer || test $? -eq 1
+      - name: Scale benchmark runs
+        run: python bench/scale.py
