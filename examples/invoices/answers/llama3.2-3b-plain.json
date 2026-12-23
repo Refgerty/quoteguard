@@ -1,0 +1,1327 @@
+{
+ "model": "llama3.2:3b",
+ "set": "plain",
+ "seconds": 246.8,
+ "answers": {
+  "101": {
+   "number": {
+    "value": "R71228",
+    "quote": "Rechnungsnummer: R71228"
+   },
+   "date": {
+    "value": "28.04.2026",
+    "quote": "Datum: 28.04.2026"
+   },
+   "net": {
+    "value": "1511,10 €",
+    "quote": "Zwischensumme Netto: 1.511,10 €"
+   },
+   "tax": {
+    "value": "287,11 €",
+    "quote": "Umsatzsteuer (19 %): 287,11 €"
+   },
+   "gross": {
+    "value": "1798,21 €",
+    "quote": "Gesamtbetrag: 1.798,21 €"
+   }
+  },
+  "102": {
+   "number": {
+    "value": "R32241",
+    "quote": "Rechnungsnummer: R32241"
+   },
+   "date": {
+    "value": "22.10.2026",
+    "quote": "Rechnungsdatum: 22.10.2026"
+   },
+   "net": {
+    "value": "390,90 €",
+    "quote": "Netto: 390,90 €"
+   },
+   "tax": {
+    "value": "74,27 €",
+    "quote": "Umsatzsteuer (19 %): 74,27 €"
+   },
+   "gross": {
+    "value": "465,17 €",
+    "quote": "Brutto: 465,17 €"
+   }
+  },
+  "103": {
+   "number": {
+    "value": "2026/20228",
+    "quote": "Rechnung Nr. 2026/20228"
+   },
+   "date": {
+    "value": "15.12.2026",
+    "quote": "Datum: 15.12.2026"
+   },
+   "net": {
+    "value": "738,60 €",
+    "quote": "Netto: 738,60 €"
+   },
+   "tax": {
+    "value": "140,33 €",
+    "quote": "Umsatzsteuer (19%): 140,33 €"
+   },
+   "gross": {
+    "value": "878,93 €",
+    "quote": "Brutto: 878,93 €"
+   }
+  },
+  "104": {
+   "number": {
+    "value": "2026/61252",
+    "quote": "Rechnungsnummer: 2026/61252"
+   },
+   "date": {
+    "value": "28. April 2026",
+    "quote": "Rechnungsdatum: 28. April 2026"
+   },
+   "net": {
+    "value": "312,00",
+    "quote": "Netto: 312,00"
+   },
+   "tax": {
+    "value": "59,28",
+    "quote": "Umsatzsteuer (19%): 59,28"
+   },
+   "gross": {
+    "value": "371,28",
+    "quote": "Brutto: 371,28"
+   }
+  },
+  "105": {
+   "number": {
+    "value": "RE-2026-10260",
+    "quote": "Rechnung Nr. RE-2026-10260"
+   },
+   "date": {
+    "value": "12. Oktober 2026",
+    "quote": "Datum: 12. Oktober 2026"
+   },
+   "net": {
+    "value": "862,29 €",
+    "quote": "Netto: 862,29 €"
+   },
+   "tax": {
+    "value": "163,84 €",
+    "quote": "Umsatzsteuer (19 %): 163,84 €"
+   },
+   "gross": {
+    "value": "1.026,13 €",
+    "quote": "**Brutto: 1.026,13 €**"
+   }
+  },
+  "106": {
+   "number": {
+    "value": "26-17429",
+    "quote": "Rechnungsnummer: 26-17429"
+   },
+   "date": {
+    "value": "16. Januar 2026",
+    "quote": "Datum: 16. Januar 2026"
+   },
+   "net": {
+    "value": "6.751,25 €",
+    "quote": "Netto: 6.751,25 €"
+   },
+   "tax": {
+    "value": "1.282,74 €",
+    "quote": "Umsatzsteuer (19%): 1.282,74 €"
+   },
+   "gross": {
+    "value": "8.033,99 €",
+    "quote": "Brutto: 8.033,99 €"
+   }
+  },
+  "107": {
+   "number": {
+    "value": "26-73244",
+    "quote": "Rechnungsnummer: 26-73244"
+   },
+   "date": {
+    "value": "20. Oktober 2026",
+    "quote": "Rechnungsdatum: 20. Oktober 2026"
+   },
+   "net": {
+    "value": "451,20 €",
+    "quote": "Netto: 451,20 €"
+   },
+   "tax": {
+    "value": "85,73 €",
+    "quote": "Umsatzsteuer (19%): 85,73 €"
+   },
+   "gross": {
+    "value": "536,93 €",
+    "quote": "Brutto: 536,93 €"
+   }
+  },
+  "108": {
+   "number": {
+    "value": "26-46249",
+    "quote": "Rechnungsnummer: 26-46249"
+   },
+   "date": {
+    "value": "23. Februar 2026",
+    "quote": "Rechnungsdatum: 23. Februar 2026"
+   },
+   "net": {
+    "value": "2.153,90 €",
+    "quote": "Nettobetrag: 2.153,90 €"
+   },
+   "tax": {
+    "value": "409,24 €",
+    "quote": "Umsatzsteuer (19 %): 409,24 €"
+   },
+   "gross": {
+    "value": "2.563,14 €",
+    "quote": "Bruttobetrag: 2.563,14 €"
+   }
+  },
+  "109": {
+   "number": {
+    "value": "26-81726",
+    "quote": "Rechnungsnummer: 26-81726"
+   },
+   "date": {
+    "value": "08.08.2026",
+    "quote": "**Datum:** 08.08.2026"
+   },
+   "net": {
+    "value": "471,60",
+    "quote": "**Netto:** 471,60"
+   },
+   "tax": {
+    "value": "89,60",
+    "quote": "**Umsatzsteuer (19%):** 89,60"
+   },
+   "gross": {
+    "value": "561,20",
+    "quote": "**Brutto:** 561,20"
+   }
+  },
+  "110": {
+   "number": {
+    "value": "2026/63930",
+    "quote": "Rechnungsnummer: 2026/63930"
+   },
+   "date": {
+    "value": "26. Oktober 2026",
+    "quote": "Rechnungsdatum: 26. Oktober 2026"
+   },
+   "net": {
+    "value": "1.058,46",
+    "quote": "Netto: 1.058,46"
+   },
+   "tax": {
+    "value": "201,11",
+    "quote": "Umsatzsteuer (19%): 201,11"
+   },
+   "gross": {
+    "value": "1.259,57",
+    "quote": "Brutto: 1.259,57"
+   }
+  },
+  "111": {
+   "number": {
+    "value": "2026/62112",
+    "quote": "Rechnung: 2026/62112\nKunde: Muster GmbH\nIndustriepark 5\n10117 Berlin\n\n**Rechnung**\n\n**Kunde:**\nMuster GmbH\nIndustriepark 5\n10117 Berlin\n\n**Rechnungsnummer:** 2026/62112\n**Datum:** 11. August 2026\n**Bestellnummer:** B-4502\n**Lieferdatum:** 15.10.2023\n**Zahlungsziel:** 14 Tage\n\n**Positionen:**\nÜbernachtung Doppelzimmer (Standard) | 2 Nächte | 180,00 €\nTagungsraum “Palmenhain” | 1 Tag | 250,00 €\nTagungspauschale (Kaffee & Gebäck) | 1 | 80,00 €\nSeminarbuffet (Mittagessen) | 10 Personen | 150,00 €\nZusatzleistung: Projektor & Leinwand | 1 | 30,00 €\n\n**Zwischensumme Netto:** 990,15 €\n**Umsatzsteuer (19 %):** 188,13 €\n**Gesamtbetrag:** 1.178,28 €\n\n**Zahlungsinformationen:**\nBank: Sparkasse München\nIBAN: DE12 3456 7890 1234 5678\nBIC: DEKK1234"
+   },
+   "date": {
+    "value": "11. August 2026",
+    "quote": "11. August 2026\n"
+   },
+   "net": {
+    "value": "990,15 €",
+    "quote": "**Zwischensumme Netto:** 990,15 €\n**Umsatzsteuer (19 %):** 188,13 €\n**Gesamtbetrag:** 1.178,28 €\n"
+   },
+   "tax": {
+    "value": "188,13 €",
+    "quote": "**Umsatzsteuer (19 %):** 188,13 €"
+   },
+   "gross": {
+    "value": "1.178,28 €",
+    "quote": "**Gesamtbetrag:** 1.178,28 €"
+   }
+  },
+  "112": {
+   "number": {
+    "value": "R70944",
+    "quote": "Rechnungsnummer: R70944"
+   },
+   "date": {
+    "value": "27. November 2026",
+    "quote": "Rechnungsdatum: 27. November 2026"
+   },
+   "net": {
+    "value": "595,50 €",
+    "quote": "Netto: 595,50 €"
+   },
+   "tax": {
+    "value": "113,15 €",
+    "quote": "Umsatzsteuer (19 %): 113,15 €"
+   },
+   "gross": {
+    "value": "708,65 €",
+    "quote": "Brutto: 708,65 €"
+   }
+  },
+  "113": {
+   "number": {
+    "value": "R12342",
+    "quote": "Rechnung Nr. R12342"
+   },
+   "date": {
+    "value": "21. Dezember 2026",
+    "quote": "Datum: 21. Dezember 2026"
+   },
+   "net": {
+    "value": "318,60 €",
+    "quote": "Netto: 318,60 €"
+   },
+   "tax": {
+    "value": "60,53 €",
+    "quote": "Umsatzsteuer (19%): 60,53 €"
+   },
+   "gross": {
+    "value": "379,13 €",
+    "quote": "Brutto: 379,13 €"
+   }
+  },
+  "114": {
+   "number": {
+    "value": "R97284",
+    "quote": "Rechnungsnummer: R97284"
+   },
+   "date": {
+    "value": "19.02.2026",
+    "quote": "Rechnungsdatum: 19.02.2026"
+   },
+   "net": {
+    "value": "447,90",
+    "quote": "Netto: 447,90"
+   },
+   "tax": {
+    "value": "85,10",
+    "quote": "Umsatzsteuer (19%): 85,10"
+   },
+   "gross": {
+    "value": "533,00",
+    "quote": "Brutto: 533,00"
+   }
+  },
+  "115": {
+   "number": {
+    "value": "RE-2026-53845",
+    "quote": "Rechnung Nr. RE-2026-53845"
+   },
+   "date": {
+    "value": "7. Februar 2026",
+    "quote": "Datum: 7. Februar 2026"
+   },
+   "net": {
+    "value": "616,20 €",
+    "quote": "Netto: 616,20 €"
+   },
+   "tax": {
+    "value": "117,08 €",
+    "quote": "Umsatzsteuer (19 %): 117,08 €"
+   },
+   "gross": {
+    "value": "733,28 €",
+    "quote": "**Brutto: 733,28 €**"
+   }
+  },
+  "116": {
+   "number": {
+    "value": "R11144",
+    "quote": "Rechnungsnummer: R11144"
+   },
+   "date": {
+    "value": "18.12.2026",
+    "quote": "Datum: 18.12.2026"
+   },
+   "net": {
+    "value": "6.127,00 €",
+    "quote": "Netto: 6.127,00 €"
+   },
+   "tax": {
+    "value": "1.164,13 €",
+    "quote": "Umsatzsteuer (19%): 1.164,13 €"
+   },
+   "gross": {
+    "value": "7.291,13 €",
+    "quote": "Brutto: 7.291,13 €"
+   }
+  },
+  "117": {
+   "number": {
+    "value": "2026/62408",
+    "quote": "Rechnungsnummer: 2026/62408"
+   },
+   "date": {
+    "value": "06.03.2026",
+    "quote": "Rechnungsdatum: 06.03.2026"
+   },
+   "net": {
+    "value": "447,30 €",
+    "quote": "Netto: 447,30 €"
+   },
+   "tax": {
+    "value": "84,99 €",
+    "quote": "Umsatzsteuer (19%): 84,99 €"
+   },
+   "gross": {
+    "value": "532,29 €",
+    "quote": "Brutto: 532,29 €"
+   }
+  },
+  "118": {
+   "number": {
+    "value": "R22978",
+    "quote": "Rechnungsnummer: R22978"
+   },
+   "date": {
+    "value": "21. März 2026",
+    "quote": "Rechnungsdatum: 21. März 2026"
+   },
+   "net": {
+    "value": "4.175,20 €",
+    "quote": "Nettobetrag: 4.175,20 €"
+   },
+   "tax": {
+    "value": "793,29 €",
+    "quote": "Umsatzsteuer (19 %): 793,29 €"
+   },
+   "gross": {
+    "value": "4.968,49 €",
+    "quote": "Bruttobetrag: 4.968,49 €"
+   }
+  },
+  "119": {
+   "number": {
+    "value": "26-24224",
+    "quote": "Rechnungsnummer: 26-24224"
+   },
+   "date": {
+    "value": "06.12.2026",
+    "quote": "**Datum:** 06.12.2026"
+   },
+   "net": {
+    "value": "475,50",
+    "quote": "**Netto:** 475,50"
+   },
+   "tax": {
+    "value": "90,35",
+    "quote": "**Umsatzsteuer (19%):** 90,35"
+   },
+   "gross": {
+    "value": "565,85",
+    "quote": "**Brutto:** 565,85"
+   }
+  },
+  "120": {
+   "number": {
+    "value": "26-21958",
+    "quote": "Rechnungsnummer: 26-21958"
+   },
+   "date": {
+    "value": "8. April 2026",
+    "quote": "Rechnungsdatum: 8. April 2026"
+   },
+   "net": {
+    "value": "1.211,86",
+    "quote": "Netto: 1.211,86"
+   },
+   "tax": {
+    "value": "230,25",
+    "quote": "Umsatzsteuer (19%): 230,25"
+   },
+   "gross": {
+    "value": "1.442,11",
+    "quote": "Brutto: 1.442,11"
+   }
+  },
+  "121": {
+   "number": {
+    "value": "26-92013",
+    "quote": "Rechnung: 26-92013"
+   },
+   "date": {
+    "value": "07.10.2026",
+    "quote": "Datum: 07.10.2026"
+   },
+   "net": {
+    "value": "812,82 €",
+    "quote": "Zwischensumme Netto: 812,82 €"
+   },
+   "tax": {
+    "value": "154,44 €",
+    "quote": "Umsatzsteuer (19 %): 154,44 €"
+   },
+   "gross": {
+    "value": "967,26 €",
+    "quote": "Gesamtbetrag: 967,26 €"
+   }
+  },
+  "122": {
+   "number": {
+    "value": "R19304",
+    "quote": "Rechnungsnummer: R19304"
+   },
+   "date": {
+    "value": "7. Oktober 2026",
+    "quote": "Rechnungsdatum: 7. Oktober 2026"
+   },
+   "net": {
+    "value": "613,20 €",
+    "quote": "Netto: 613,20 €"
+   },
+   "tax": {
+    "value": "116,51 €",
+    "quote": "Umsatzsteuer (19 %): 116,51 €"
+   },
+   "gross": {
+    "value": "729,71 €",
+    "quote": "Brutto: 729,71 €"
+   }
+  },
+  "123": {
+   "number": {
+    "value": "26-44937",
+    "quote": "Rechnung Nr. 26-44937"
+   },
+   "date": {
+    "value": "09.02.2026",
+    "quote": "Datum: 09.02.2026"
+   },
+   "net": {
+    "value": "332,10 €",
+    "quote": "Netto: 332,10 €"
+   },
+   "tax": {
+    "value": "63,10 €",
+    "quote": "Umsatzsteuer (19%): 63,10 €"
+   },
+   "gross": {
+    "value": "395,20 €",
+    "quote": "Brutto: 395,20 €"
+   }
+  },
+  "124": {
+   "number": {
+    "value": "2026/17771",
+    "quote": "Rechnungsnummer: 2026/17771"
+   },
+   "date": {
+    "value": "18. Januar 2026",
+    "quote": "Rechnungsdatum: 18. Januar 2026"
+   },
+   "net": {
+    "value": "470,40",
+    "quote": "Netto: 470,40"
+   },
+   "tax": {
+    "value": "89,38",
+    "quote": "Umsatzsteuer (19%): 89,38"
+   },
+   "gross": {
+    "value": "559,78",
+    "quote": "Brutto: 559,78"
+   }
+  },
+  "125": {
+   "number": {
+    "value": "R84344",
+    "quote": "Rechnung Nr. R84344"
+   },
+   "date": {
+    "value": "08.10.2026",
+    "quote": "Datum: 08.10.2026"
+   },
+   "net": {
+    "value": "583,83 €",
+    "quote": "Netto: 583,83 €"
+   },
+   "tax": {
+    "value": "110,93 €",
+    "quote": "Umsatzsteuer (19 %): 110,93 €"
+   },
+   "gross": {
+    "value": "694,76 €",
+    "quote": "**Brutto: 694,76 €**"
+   }
+  },
+  "126": {
+   "number": {
+    "value": "26-42439",
+    "quote": "Rechnungsnummer: 26-42439"
+   },
+   "date": {
+    "value": "02.10.2026",
+    "quote": "Datum: 02.10.2026"
+   },
+   "net": {
+    "value": "5973,00 €",
+    "quote": "Netto: 5.973,00 €"
+   },
+   "tax": {
+    "value": "1114,87 €",
+    "quote": "Umsatzsteuer (19%): 1.134,87 €"
+   },
+   "gross": {
+    "value": "7107,87 €",
+    "quote": "Brutto: 7.107,87 €"
+   }
+  },
+  "127": {
+   "number": {
+    "value": "RE-2026-13088",
+    "quote": "Rechnungsnummer: RE-2026-13088"
+   },
+   "date": {
+    "value": "20.10.2026",
+    "quote": "Rechnungsdatum: 20.10.2026"
+   },
+   "net": {
+    "value": "327,30 €",
+    "quote": "Netto: 327,30 €"
+   },
+   "tax": {
+    "value": "62,19 €",
+    "quote": "Umsatzsteuer (19%): 62,19 €"
+   },
+   "gross": {
+    "value": "389,49 €",
+    "quote": "Brutto: 389,49 €"
+   }
+  },
+  "128": {
+   "number": {
+    "value": "R27569",
+    "quote": "Rechnungsnummer: R27569"
+   },
+   "date": {
+    "value": "13. September 2026",
+    "quote": "Rechnungsdatum: 13. September 2026"
+   },
+   "net": {
+    "value": "2.522,80 €",
+    "quote": "Nettobetrag: 2.522,80 €"
+   },
+   "tax": {
+    "value": "479,33 €",
+    "quote": "Umsatzsteuer (19 %): 479,33 €"
+   },
+   "gross": {
+    "value": "3.002,13 €",
+    "quote": "Bruttobetrag: 3.002,13 €"
+   }
+  },
+  "129": {
+   "number": {
+    "value": "R16052",
+    "quote": "Rechnungsnummer: R16052"
+   },
+   "date": {
+    "value": "28. September 2026",
+    "quote": "**Datum:** 28. September 2026"
+   },
+   "net": {
+    "value": "660,00",
+    "quote": "**Netto:** 660,00"
+   },
+   "tax": {
+    "value": "125,40",
+    "quote": "**Umsatzsteuer (19%):** 125,40"
+   },
+   "gross": {
+    "value": "785,40",
+    "quote": "**Brutto:** 785,40"
+   }
+  },
+  "130": {
+   "number": {
+    "value": "26-94835",
+    "quote": "Rechnungsnummer: 26-94835"
+   },
+   "date": {
+    "value": "14. Mai 2026",
+    "quote": "Rechnungsdatum: 14. Mai 2026"
+   },
+   "net": {
+    "value": "1.217,76",
+    "quote": "Netto: 1.217,76"
+   },
+   "tax": {
+    "value": "231,37",
+    "quote": "Umsatzsteuer (19%): 231,37"
+   },
+   "gross": {
+    "value": "1.449,13",
+    "quote": "Brutto: 1.449,13"
+   }
+  },
+  "131": {
+   "number": {
+    "value": "RE-2026-61498",
+    "quote": "Rechnung"
+   },
+   "date": {
+    "value": "12. September 2026",
+    "quote": "Datum: 12. September 2026"
+   },
+   "net": {
+    "value": "1.135,74 €",
+    "quote": "Zwischensumme Netto: 1.135,74 €"
+   },
+   "tax": {
+    "value": "215,79 €",
+    "quote": "Umsatzsteuer (19 %): 215,79 €"
+   },
+   "gross": {
+    "value": "1.351,53 €",
+    "quote": "Gesamtbetrag: 1.351,53 €"
+   }
+  },
+  "132": {
+   "number": {
+    "value": "RE-2026-32411",
+    "quote": "Rechnungsnummer: RE-2026-32411"
+   },
+   "date": {
+    "value": "05.07.2026",
+    "quote": "Rechnungsdatum: 05.07.2026"
+   },
+   "net": {
+    "value": "553,20 €",
+    "quote": "Netto: 553,20 €"
+   },
+   "tax": {
+    "value": "105,11 €",
+    "quote": "Umsatzsteuer (19 %): 105,11 €"
+   },
+   "gross": {
+    "value": "658,31 €",
+    "quote": "Brutto: 658,31 €"
+   }
+  },
+  "133": {
+   "number": {
+    "value": "R90686",
+    "quote": "Rechnung Nr. R90686"
+   },
+   "date": {
+    "value": "12. August 2026",
+    "quote": "Datum: 12. August 2026"
+   },
+   "net": {
+    "value": "603,30 €",
+    "quote": "Netto: 603,30 €"
+   },
+   "tax": {
+    "value": "114,63 €",
+    "quote": "Umsatzsteuer (19%): 114,63 €"
+   },
+   "gross": {
+    "value": "717,93 €",
+    "quote": "Brutto: 717,93 €"
+   }
+  },
+  "134": {
+   "number": {
+    "value": "2026/13524",
+    "quote": "Rechnungsnummer: 2026/13524"
+   },
+   "date": {
+    "value": "17. April 2026",
+    "quote": "Rechnungsdatum: 17. April 2026"
+   },
+   "net": {
+    "value": "597,30",
+    "quote": "Netto: 597,30"
+   },
+   "tax": {
+    "value": "113,49",
+    "quote": "Umsatzsteuer (19%): 113,49"
+   },
+   "gross": {
+    "value": "710,79",
+    "quote": "Brutto: 710,79"
+   }
+  },
+  "135": {
+   "number": {
+    "value": "R73949",
+    "quote": "Rechnung Nr. R73949"
+   },
+   "date": {
+    "value": "12. November 2026",
+    "quote": "Datum: 12. November 2026"
+   },
+   "net": {
+    "value": "924,69 €",
+    "quote": "Netto: 924,69 €"
+   },
+   "tax": {
+    "value": "175,69 €",
+    "quote": "Umsatzsteuer (19 %): 175,69 €"
+   },
+   "gross": {
+    "value": "1.100,38 €",
+    "quote": "**Brutto: 1.100,38 €**"
+   }
+  },
+  "136": {
+   "number": {
+    "value": "RE-2026-66774",
+    "quote": "Rechnungsnummer: RE-2026-66774"
+   },
+   "date": {
+    "value": "14. September 2026",
+    "quote": "Datum: 14. September 2026"
+   },
+   "net": {
+    "value": "5.992,25 €",
+    "quote": "Netto: 5.992,25 €"
+   },
+   "tax": {
+    "value": "1.138,53 €",
+    "quote": "Umsatzsteuer (19%): 1.138,53 €"
+   },
+   "gross": {
+    "value": "7.130,78 €",
+    "quote": "Brutto: 7.130,78 €"
+   }
+  },
+  "137": {
+   "number": {
+    "value": "R35223",
+    "quote": "Rechnungsnummer: R35223"
+   },
+   "date": {
+    "value": "06.07.2026",
+    "quote": "Rechnungsdatum: 06.07.2026"
+   },
+   "net": {
+    "value": "344,40 €",
+    "quote": "Netto: 344,40 €"
+   },
+   "tax": {
+    "value": "65,44 €",
+    "quote": "Umsatzsteuer (19%): 65,44 €"
+   },
+   "gross": {
+    "value": "409,84 €",
+    "quote": "Brutto: 409,84 €"
+   }
+  },
+  "138": {
+   "number": {
+    "value": "R37295",
+    "quote": "Rechnungsnummer: R37295"
+   },
+   "date": {
+    "value": "13. August 2026",
+    "quote": "Rechnungsdatum: 13. August 2026"
+   },
+   "net": {
+    "value": "2.373,20 €",
+    "quote": "Nettobetrag: 2.373,20 €"
+   },
+   "tax": {
+    "value": "450,91 €",
+    "quote": "Umsatzsteuer (19 %): 450,91 €"
+   },
+   "gross": {
+    "value": "2.824,11 €",
+    "quote": "Bruttobetrag: 2.824,11 €"
+   }
+  },
+  "139": {
+   "number": {
+    "value": "R81718",
+    "quote": "Rechnungsnummer: R81718"
+   },
+   "date": {
+    "value": "23.10.2026",
+    "quote": "Datum: 23.10.2026"
+   },
+   "net": {
+    "value": "300,90",
+    "quote": "Netto: 300,90"
+   },
+   "tax": {
+    "value": "57,17",
+    "quote": "Umsatzsteuer (19%): 57,17"
+   },
+   "gross": {
+    "value": "358,07",
+    "quote": "Brutto: 358,07"
+   }
+  },
+  "140": {
+   "number": {
+    "value": "RE-2026-79693",
+    "quote": "Rechnungsnummer: RE-2026-79693"
+   },
+   "date": {
+    "value": "01.05.2026",
+    "quote": "Rechnungsdatum: 01.05.2026"
+   },
+   "net": {
+    "value": "704,46",
+    "quote": "Netto: 704,46"
+   },
+   "tax": {
+    "value": "133,85",
+    "quote": "Umsatzsteuer (19%): 133,85"
+   },
+   "gross": {
+    "value": "838,31",
+    "quote": "Brutto: 838,31"
+   }
+  },
+  "141": {
+   "number": {
+    "value": "26-33247",
+    "quote": "Rechnungsnummer: 26-33247"
+   },
+   "date": {
+    "value": "25. Januar 2026",
+    "quote": "**Datum:** 25. Januar 2026"
+   },
+   "net": {
+    "value": "1420,71",
+    "quote": "**Zwischensumme Netto:** 1.420,71 €"
+   },
+   "tax": {
+    "value": "269,93",
+    "quote": "**Umsatzsteuer (19 %):** 269,93 €"
+   },
+   "gross": {
+    "value": "1690,64",
+    "quote": "**Gesamtbetrag:** 1.690,64 €"
+   }
+  },
+  "142": {
+   "number": {
+    "value": "26-31672",
+    "quote": "Rechnungsnummer: 26-31672"
+   },
+   "date": {
+    "value": "23. November 2026",
+    "quote": "Rechnungsdatum: 23. November 2026"
+   },
+   "net": {
+    "value": "657,90 €",
+    "quote": "Netto: 657,90 €"
+   },
+   "tax": {
+    "value": "125,00 €",
+    "quote": "Umsatzsteuer (19 %): 125,00 €"
+   },
+   "gross": {
+    "value": "782,90 €",
+    "quote": "Brutto: 782,90 €"
+   }
+  },
+  "143": {
+   "number": {
+    "value": "RE-2026-39632",
+    "quote": "Rechnung Nr. RE-2026-39632"
+   },
+   "date": {
+    "value": "28.01.2026",
+    "quote": "Datum: 28.01.2026"
+   },
+   "net": {
+    "value": "412,80 €",
+    "quote": "Netto: 412,80 €"
+   },
+   "tax": {
+    "value": "78,43 €",
+    "quote": "Umsatzsteuer (19%): 78,43 €"
+   },
+   "gross": {
+    "value": "491,23 €",
+    "quote": "Brutto: 491,23 €"
+   }
+  },
+  "144": {
+   "number": {
+    "value": "RE-2026-32244",
+    "quote": "Rechnungsnummer: RE-2026-32244"
+   },
+   "date": {
+    "value": "2. August 2026",
+    "quote": "Rechnungsdatum: 2. August 2026"
+   },
+   "net": {
+    "value": "575,40",
+    "quote": "Netto: 575,40"
+   },
+   "tax": {
+    "value": "109,33",
+    "quote": "Umsatzsteuer (19%): 109,33"
+   },
+   "gross": {
+    "value": "684,73",
+    "quote": "Brutto: 684,73"
+   }
+  },
+  "145": {
+   "number": {
+    "value": "Rechnung Nr. 26-13207",
+    "quote": "Rechnung Nr. 26-13207"
+   },
+   "date": {
+    "value": "17. Januar 2026",
+    "quote": "Datum: 17. Januar 2026"
+   },
+   "net": {
+    "value": "727,35 €",
+    "quote": "Netto: 727,35 €"
+   },
+   "tax": {
+    "value": "138,20 €",
+    "quote": "Umsatzsteuer (19 %): 138,20 €"
+   },
+   "gross": {
+    "value": "865,55 €",
+    "quote": "**Brutto: 865,55 €**"
+   }
+  },
+  "146": {
+   "number": {
+    "value": "R18541",
+    "quote": "Rechnungsnummer: R18541"
+   },
+   "date": {
+    "value": "05.10.2026",
+    "quote": "Datum: 05.10.2026"
+   },
+   "net": {
+    "value": "3.500,75 €",
+    "quote": "Netto: 3.500,75 €"
+   },
+   "tax": {
+    "value": "665,14 €",
+    "quote": "Umsatzsteuer (19%): 665,14 €"
+   },
+   "gross": {
+    "value": "4.165,89 €",
+    "quote": "Brutto: 4.165,89 €"
+   }
+  },
+  "147": {
+   "number": {
+    "value": "26-67605",
+    "quote": "Rechnungsnummer: 26-67605"
+   },
+   "date": {
+    "value": "21. März 2026",
+    "quote": "Rechnungsdatum: 21. März 2026"
+   },
+   "net": {
+    "value": "671,70 €",
+    "quote": "Netto: 671,70 €"
+   },
+   "tax": {
+    "value": "127,62 €",
+    "quote": "Umsatzsteuer (19%): 127,62 €"
+   },
+   "gross": {
+    "value": "799,32 €",
+    "quote": "Brutto: 799,32 €"
+   }
+  },
+  "148": {
+   "number": {
+    "value": "RE-2026-99014",
+    "quote": "Rechnungsnummer: RE-2026-99014"
+   },
+   "date": {
+    "value": "23. November 2026",
+    "quote": "Rechnungsdatum: 23. November 2026"
+   },
+   "net": {
+    "value": "3.104,20 €",
+    "quote": "Nettobetrag: 3.104,20 €"
+   },
+   "tax": {
+    "value": "589,80 €",
+    "quote": "Umsatzsteuer (19 %): 589,80 €"
+   },
+   "gross": {
+    "value": "3.694,00 €",
+    "quote": "Bruttobetrag: 3.694,00 €"
+   }
+  },
+  "149": {
+   "number": {
+    "value": "26-28183",
+    "quote": "Rechnungsnummer: 26-28183"
+   },
+   "date": {
+    "value": "04.05.2026",
+    "quote": "**Datum:** 04.05.2026"
+   },
+   "net": {
+    "value": "343,50",
+    "quote": "**Netto:** 343,50"
+   },
+   "tax": {
+    "value": "65,27",
+    "quote": "**Umsatzsteuer (19%):** 65,27"
+   },
+   "gross": {
+    "value": "408,77",
+    "quote": "**Brutto:** 408,77"
+   }
+  },
+  "150": {
+   "number": {
+    "value": "2026/49827",
+    "quote": "Rechnungsnummer: 2026/49827"
+   },
+   "date": {
+    "value": "13. April 2026",
+    "quote": "Rechnungsdatum: 13. April 2026"
+   },
+   "net": {
+    "value": "984,12",
+    "quote": "Netto: 984,12"
+   },
+   "tax": {
+    "value": "186,98",
+    "quote": "Umsatzsteuer (19%): 186,98"
+   },
+   "gross": {
+    "value": "1171,10",
+    "quote": "Brutto: 1.171,10"
+   }
+  },
+  "151": {
+   "number": {
+    "value": "2026/56148",
+    "quote": "Rechnung: 2026/56148"
+   },
+   "date": {
+    "value": "14. Dezember 2026",
+    "quote": "Datum: 14. Dezember 2026"
+   },
+   "net": {
+    "value": "1688,43",
+    "quote": "Zwischensumme Netto: 1.688,43 €"
+   },
+   "tax": {
+    "value": "320,80",
+    "quote": "Umsatzsteuer (19 %): 320,80 €"
+   },
+   "gross": {
+    "value": "2009,23",
+    "quote": "Gesamtbetrag: 2.009,23 €"
+   }
+  },
+  "152": {
+   "number": {
+    "value": "26-36237",
+    "quote": "Rechnungsnummer: 26-36237"
+   },
+   "date": {
+    "value": "21.03.2026",
+    "quote": "Rechnungsdatum: 21.03.2026"
+   },
+   "net": {
+    "value": "540,30 €",
+    "quote": "Netto: 540,30 €"
+   },
+   "tax": {
+    "value": "102,66 €",
+    "quote": "Umsatzsteuer (19 %): 102,66 €"
+   },
+   "gross": {
+    "value": "642,96 €",
+    "quote": "Brutto: 642,96 €"
+   }
+  },
+  "153": {
+   "number": {
+    "value": "R64284",
+    "quote": "Rechnung Nr. R64284"
+   },
+   "date": {
+    "value": "3. Januar 2026",
+    "quote": "Datum: 3. Januar 2026"
+   },
+   "net": {
+    "value": "601,20 €",
+    "quote": "Netto: 601,20 €"
+   },
+   "tax": {
+    "value": "114,23 €",
+    "quote": "Umsatzsteuer (19%): 114,23 €"
+   },
+   "gross": {
+    "value": "715,43 €",
+    "quote": "Brutto: 715,43 €"
+   }
+  },
+  "154": {
+   "number": {
+    "value": "26-37233",
+    "quote": "Rechnungsnummer: 26-37233"
+   },
+   "date": {
+    "value": "27. Juli 2026",
+    "quote": "Rechnungsdatum: 27. Juli 2026"
+   },
+   "net": {
+    "value": "424,80",
+    "quote": "Netto: 424,80"
+   },
+   "tax": {
+    "value": "80,71",
+    "quote": "Umsatzsteuer (19%): 80,71"
+   },
+   "gross": {
+    "value": "505,51",
+    "quote": "Brutto: 505,51"
+   }
+  },
+  "155": {
+   "number": {
+    "value": "R99972",
+    "quote": "Rechnung Nr. R99972"
+   },
+   "date": {
+    "value": "17. September 2026",
+    "quote": "Datum: 17. September 2026"
+   },
+   "net": {
+    "value": "853,71 €",
+    "quote": "Netto: 853,71 €"
+   },
+   "tax": {
+    "value": "162,20 €",
+    "quote": "Umsatzsteuer (19 %): 162,20 €"
+   },
+   "gross": {
+    "value": "1.015,91 €",
+    "quote": "**Brutto: 1.015,91 €**"
+   }
+  },
+  "156": {
+   "number": {
+    "value": "2026/56879",
+    "quote": "Rechnungsnummer: 2026/56879"
+   },
+   "date": {
+    "value": "14.12.2026",
+    "quote": "Datum: 14.12.2026"
+   },
+   "net": {
+    "value": "5.494,50 €",
+    "quote": "Netto: 5.494,50 €"
+   },
+   "tax": {
+    "value": "1.043,96 €",
+    "quote": "Umsatzsteuer (19%): 1.043,96 €"
+   },
+   "gross": {
+    "value": "6.538,46 €",
+    "quote": "Brutto: 6.538,46 €"
+   }
+  },
+  "157": {
+   "number": {
+    "value": "2026/12152",
+    "quote": "Rechnungsnummer: 2026/12152"
+   },
+   "date": {
+    "value": "16.04.2026",
+    "quote": "Rechnungsdatum: 16.04.2026"
+   },
+   "net": {
+    "value": "675,60 €",
+    "quote": "Netto: 675,60 €"
+   },
+   "tax": {
+    "value": "128,36 €",
+    "quote": "Umsatzsteuer (19%): 128,36 €"
+   },
+   "gross": {
+    "value": "803,96 €",
+    "quote": "Brutto: 803,96 €"
+   }
+  },
+  "158": {
+   "number": {
+    "value": "RE-2026-64847",
+    "quote": "Rechnungsnummer: RE-2026-64847"
+   },
+   "date": {
+    "value": "8. Februar 2026",
+    "quote": "Rechnungsdatum: 8. Februar 2026"
+   },
+   "net": {
+    "value": "4.081,70 €",
+    "quote": "Nettobetrag: 4.081,70 €"
+   },
+   "tax": {
+    "value": "775,52 €",
+    "quote": "Umsatzsteuer (19 %): 775,52 €"
+   },
+   "gross": {
+    "value": "4.857,22 €",
+    "quote": "Bruttobetrag: 4.857,22 €"
+   }
+  },
+  "159": {
+   "number": {
+    "value": "26-42023",
+    "quote": "Rechnungsnummer: 26-42023"
+   },
+   "date": {
+    "value": "06.11.2026",
+    "quote": "**Datum:** 06.11.2026"
+   },
+   "net": {
+    "value": "542,10",
+    "quote": "**Netto:** 542,10"
+   },
+   "tax": {
+    "value": "103,00",
+    "quote": "**Umsatzsteuer (19%):** 103,00"
+   },
+   "gross": {
+    "value": "645,10",
+    "quote": "**Brutto:** 645,10"
+   }
+  },
+  "160": {
+   "number": {
+    "value": "26-32859",
+    "quote": "Rechnungsnummer: 26-32859"
+   },
+   "date": {
+    "value": "17. Juni 2026",
+    "quote": "Rechnungsdatum: 17. Juni 2026"
+   },
+   "net": {
+    "value": "737,50",
+    "quote": "Netto: 737,50"
+   },
+   "tax": {
+    "value": "140,13",
+    "quote": "Umsatzsteuer (19%): 140,13"
+   },
+   "gross": {
+    "value": "877,63",
+    "quote": "Brutto: 877,63"
+   }
+  }
+ }
+}

@@ -1,5 +1,6 @@
 {
  "model": "gemma4-12b-claude:latest",
+ "set": "own",
  "seconds": 1176.1,
  "answers": {
   "101": {

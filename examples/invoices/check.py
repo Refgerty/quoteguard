@@ -4,8 +4,8 @@ A model gives a value and quotes the place it read it from. Code asks four thing
 
 1. Is the quote in the document, word for word?
 2. Is the value in the quote?
-3. Does the label next to it name this field? A delivery date is a real date, and still the wrong one.
-4. Do the amounts add up?
+3. Does its label name this field? A delivery date is a real date, and still the wrong one.
+4. Do the amounts add up, and is each the largest with its label? One tax rate of two adds up as well.
 
 A field that fails one of them goes to a person.
 """
@@ -25,6 +25,7 @@ MONTHS = {name: i for i, name in enumerate(("januar", "februar", "märz", "april
 TOKEN = re.compile(r"[^\W_]+")
 AMOUNT = re.compile(r"(?<![\d.,])-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}(?![\d,])")
 DATE = re.compile(r"\b\d{1,2}\.\s?\d{1,2}\.\s?\d{4}\b|\b\d{1,2}\.\s?(?:" + "|".join(MONTHS) + r")\s+\d{4}\b", re.I)
+CELL = re.compile(r"[^\s|]+(?: [^\s|]+)*")  # two spaces or a bar end a cell of a table
 NUMBER = re.compile(r"\b(?=[A-Z0-9/-]*\d)[A-Z0-9]+(?:[-/][A-Z0-9]+)*\b")
 SALES_TAX = r"\b(?:ust|mwst|umsatzsteuer|mehrwertsteuer)\b"
 
@@ -72,9 +73,17 @@ def _refusals(document: str, field: str, claim: Claim) -> list[str]:
     labels = [label for start, end in places for at, label in _values(document, field, start, end) if at == value]
     if not labels:
         return ["the quote holds another value"]
-    if any(re.search(NAMES[field], label) and not re.search(OTHERS[field], label) for label in labels):
-        return []
-    return [f"the label does not say {field}: {labels[0].strip()[-40:]!r}"]
+    if not any(_names(field, label) for label in labels):
+        return [f"the label does not say {field}: {' '.join(labels[0].split())[-40:]!r}"]
+    if field in AMOUNTS:
+        amounts = [Decimal(at) for at, label in _values(document, field, 0, len(document)) if at and _names(field, label)]
+        if (largest := max(amounts, key=abs)) != Decimal(value):
+            return [f"the document has a larger amount with this label: {largest}"]
+    return []
+
+
+def _names(field: str, label: str) -> bool:
+    return bool(re.search(NAMES[field], label)) and not re.search(OTHERS[field], label)
 
 
 def _places(document: str, quote: str) -> Iterator[tuple[int, int]]:
@@ -88,13 +97,23 @@ def _places(document: str, quote: str) -> Iterator[tuple[int, int]]:
 
 
 def _values(document: str, field: str, start: int, end: int) -> Iterator[tuple[str | None, str]]:
-    """Each value between ``start`` and ``end`` with its label: the words of its line since the value before it."""
+    """Each value between ``start`` and ``end`` with its label: the header of its column, if there is one, and the
+    words of its line since the value before it."""
     pattern = {"number": NUMBER, "date": DATE}.get(field, AMOUNT)
-    for line in re.finditer(r"[^\n]+", document):
+    header: list[str] = []
+    for line in re.finditer(r"[^\n]*\S[^\n]*", document):
+        cells = list(CELL.finditer(document, line.start(), line.end()))
+        if not pattern.search(line.group()):
+            header = [cell.group() for cell in cells]  # no value here: perhaps the header of what follows
+            continue
+        if len(cells) != len(header):
+            header = []
         label_from = line.start()
         for match in pattern.finditer(document, line.start(), line.end()):
             if start <= match.start() and match.end() <= end:
-                yield canonical(field, match.group()), document[label_from:match.start()].lower()
+                column = sum(cell.start() <= match.start() for cell in cells) - 1
+                above = header[column] if header else ""
+                yield canonical(field, match.group()), f"{above} {document[label_from:match.start()]}".lower()
             label_from = match.end()
 
 

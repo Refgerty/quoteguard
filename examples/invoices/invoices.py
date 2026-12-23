@@ -7,9 +7,12 @@ cash discount below the total, a deposit already paid, two VAT rates.
 
 from __future__ import annotations
 
+import json
 import random
+import re
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
 
 CENT = Decimal("0.01")
 MONTHS = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
@@ -142,6 +145,36 @@ def make(seed: int, layouts: dict | None = None) -> Invoice:
     truth = {"number": f.number, "date": f"2026-{f.month:02d}-{f.day:02d}", "net": str(f.net()), "tax": str(f.tax()),
              "gross": str(f.gross)}
     return Invoice(seed, layout, layouts[layout](f), truth)
+
+
+# ── layouts written by a model ──────────────────────────────────────────────────
+PLACEHOLDERS = ("{NUMMER}", "{DATUM}", "{NETTO}", "{STEUER}", "{BRUTTO}")
+LAYOUTS = Path(__file__).with_name("layouts")
+PRINTED_AMOUNT = re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d+),(\d{2})(?!\d)")
+
+
+def is_template(text: str) -> bool:
+    return all(text.count(name) >= 1 for name in PLACEHOLDERS) and not re.search(r"\{(?!(?:%s)\})" % "|".join(
+        name.strip("{}") for name in PLACEHOLDERS), text)
+
+
+def written(seed: int, path: Path) -> Invoice:
+    """An invoice in a layout from ``path``. The items were made up with it, so the total has to be above all of them."""
+    layouts = json.loads(path.read_text(encoding="utf-8"))["layouts"]
+    rng = random.Random(seed)
+    name = sorted(layouts)[seed % len(layouts)]
+    items = sum(Decimal(f"{whole.replace('.', '')}.{part}") for whole, part in PRINTED_AMOUNT.findall(layouts[name]))
+    net = cents(max(items, Decimal(300)) * Decimal(rng.randint(1000, 2500)) / 1000)
+    tax = cents(net * 19 / 100)
+    day, month = rng.randint(1, 28), rng.randint(1, 12)
+    number = rng.choice(("RE-2026-{}", "2026/{}", "R{}", "26-{}")).format(rng.randint(10000, 99999))
+    printed = rng.choice((f"{day:02d}.{month:02d}.2026", f"{day}. {MONTHS[month - 1]} 2026"))
+    values = (number, printed, euros(net), euros(tax), euros(net + tax))
+    text = layouts[name]
+    for placeholder, value in zip(PLACEHOLDERS, values):
+        text = text.replace(placeholder, value)
+    return Invoice(seed, name, text, {"number": number, "date": f"2026-{month:02d}-{day:02d}", "net": str(net), "tax": str(tax),
+                                      "gross": str(net + tax)})
 
 
 if __name__ == "__main__":
