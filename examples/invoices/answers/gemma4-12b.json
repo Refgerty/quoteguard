@@ -1,0 +1,1326 @@
+{
+ "model": "gemma4-12b-claude:latest",
+ "seconds": 1176.1,
+ "answers": {
+  "101": {
+   "number": {
+    "value": "RE-2026-4632",
+    "quote": "RECHNUNG Nr. RE-2026-4632 vom 24. September 2026"
+   },
+   "date": {
+    "value": "24. September 2026",
+    "quote": "RECHNUNG Nr. RE-2026-4632 vom 24. September 2026"
+   },
+   "net": {
+    "value": "1.381,76 €",
+    "quote": "Summe netto 1.381,76 €"
+   },
+   "tax": {
+    "value": "262,53 €",
+    "quote": "zzgl. 19 % MwSt. 262,53 €"
+   },
+   "gross": {
+    "value": "1.644,29 €",
+    "quote": "Rechnungsbetrag 1.644,29 €"
+   }
+  },
+  "102": {
+   "number": {
+    "value": "RE-2026-9896",
+    "quote": "Rechnungsnummer: RE-2026-9896"
+   },
+   "date": {
+    "value": "21.10.2026",
+    "quote": "Rechnungsdatum: 21.10.2026"
+   },
+   "net": {
+    "value": "4.578,68 EUR",
+    "quote": "Nettobetrag: 4.578,68 EUR"
+   },
+   "tax": {
+    "value": "747,25 EUR",
+    "quote": "USt gesamt: 747,25 EUR"
+   },
+   "gross": {
+    "value": "5.325,93 EUR",
+    "quote": "Gesamtbetrag: 5.325,93 EUR"
+   }
+  },
+  "103": {
+   "number": {
+    "value": "RE-2026-2944",
+    "quote": "Rechnungs-Nr.  RE-2026-2944"
+   },
+   "date": {
+    "value": "23.07.2026",
+    "quote": "Datum       23.07.2026"
+   },
+   "net": {
+    "value": "3.882,26",
+    "quote": "Netto        3.882,26"
+   },
+   "tax": {
+    "value": "737,63",
+    "quote": "USt          737,63"
+   },
+   "gross": {
+    "value": "4.619,89",
+    "quote": "Brutto       4.619,89"
+   }
+  },
+  "104": {
+   "number": {
+    "value": "RE-2026-3731",
+    "quote": "Rechnungs-Nr.: RE-2026-3731 | Kunden-Nr.: KD-23753 | Bestellung: B254224"
+   },
+   "date": {
+    "value": "3. Dezember 2026",
+    "quote": "Ausgestellt am 3. Dezember 2026, geliefert am 02.12.2026"
+   },
+   "net": {
+    "value": "1.921,80 €",
+    "quote": "Warenwert netto 1.921,80 €"
+   },
+   "tax": {
+    "value": "365,14 €",
+    "quote": "daruf 19 % USt. 365,14 €"
+   },
+   "gross": {
+    "value": "2.286,94 €",
+    "quote": "Gesamtsumme inkl. USt. 2.286,94 €"
+   }
+  },
+  "105": {
+   "number": {
+    "value": "RE-2026-6706",
+    "quote": "Rechnung RE-2026-6706"
+   },
+   "date": {
+    "value": "21.06.2026",
+    "quote": "Datum: 21.06.2026 / Auftrag B887719 vom 20.06.2026"
+   },
+   "net": {
+    "value": "4251,29",
+    "quote": "Zwischensumme (netto) 4251,29"
+   },
+   "tax": {
+    "value": "807,75",
+    "quote": "Umsatzsteuer 19 % 807,75"
+   },
+   "gross": {
+    "value": "5059,04",
+    "quote": "Bruttobetrag 5059,04"
+   }
+  },
+  "106": {
+   "number": {
+    "value": "RE-2026-9095",
+    "quote": "RECHNUNG Nr. RE-2026-9095 vom 28. Mai 2026"
+   },
+   "date": {
+    "value": "28. Mai 2026",
+    "quote": "RECHNUNG Nr. RE-2026-9095 vom 28. Mai 2026"
+   },
+   "net": {
+    "value": "3.593,87 €",
+    "quote": "Summe netto 3.593,87 €"
+   },
+   "tax": {
+    "value": "682,84 €",
+    "quote": "zzgl. 19 % MwSt. 682,84 €"
+   },
+   "gross": {
+    "value": "4.276,71 €",
+    "quote": "Rechnungsbetrag 4.276,71 €"
+   }
+  },
+  "107": {
+   "number": {
+    "value": "RE-2026-1569",
+    "quote": "Rechnungsnummer: RE-2026-1569"
+   },
+   "date": {
+    "value": "20.02.2026",
+    "quote": "Rechnungsdatum: 20.02.2026"
+   },
+   "net": {
+    "value": "4.344,86 EUR",
+    "quote": "Nettobetrag: 4.344,86 EUR"
+   },
+   "tax": {
+    "value": "583,65 EUR",
+    "quote": "USt gesamt: 583,65 EUR"
+   },
+   "gross": {
+    "value": "4.928,51 EUR",
+    "quote": "Gesamtbetrag: 4.928,51 EUR"
+   }
+  },
+  "108": {
+   "number": {
+    "value": "RE-2026-4519",
+    "quote": "Rechnungs-Nr.  RE-2026-4519"
+   },
+   "date": {
+    "value": "15.04.2026",
+    "quote": "Datum       15.04.2026"
+   },
+   "net": {
+    "value": "2.664,11",
+    "quote": "Netto        2.664,11"
+   },
+   "tax": {
+    "value": "275,29",
+    "quote": "USt          275,29"
+   },
+   "gross": {
+    "value": "2.939,40",
+    "quote": "Brutto       2.939,40"
+   }
+  },
+  "109": {
+   "number": {
+    "value": "RE-2026-8388",
+    "quote": "Rechnungs-Nr.: RE-2026-8388 | Kunden-Nr.: KD-76320 | Bestellung: B388555"
+   },
+   "date": {
+    "value": "18. Mai 2026",
+    "quote": "Ausgestellt am 18. Mai 2026, geliefert am 16.05.2026"
+   },
+   "net": {
+    "value": "2.224,38 €",
+    "quote": "Warenwert netto 2.224,38 €"
+   },
+   "tax": {
+    "value": "388,90 €",
+    "quote": "USt. zusammen 388,90 €"
+   },
+   "gross": {
+    "value": "2.613,28 €",
+    "quote": "Gesamtsumme inkl. USt. 2.613,28 €"
+   }
+  },
+  "110": {
+   "number": {
+    "value": "RE-2026-7827",
+    "quote": "Rechnung RE-2026-7827"
+   },
+   "date": {
+    "value": "23.09.2026",
+    "quote": "Datum: 23.09.2026 / Auftrag B431403 vom 22.09.2026"
+   },
+   "net": {
+    "value": "3896,40",
+    "quote": "Zwischensumme (netto) 3896,40"
+   },
+   "tax": {
+    "value": "740,32",
+    "quote": "Umsatzsteuer 19 % 740,32"
+   },
+   "gross": {
+    "value": "4636,72",
+    "quote": "Bruttobetrag 4636,72"
+   }
+  },
+  "111": {
+   "number": {
+    "value": "RE-2026-7908",
+    "quote": "RECHNUNG Nr. RE-2026-7908 vom 16. Oktober 2026"
+   },
+   "date": {
+    "value": "16. Oktober 2026",
+    "quote": "RECHNUNG Nr. RE-2026-7908 vom 16. Oktober 2026"
+   },
+   "net": {
+    "value": "1.581,35 €",
+    "quote": "Summe netto 1.581,35 €"
+   },
+   "tax": {
+    "value": "300,46 €",
+    "quote": "zzgl. 19 % MwSt. 300,46 €"
+   },
+   "gross": {
+    "value": "1.881,81 €",
+    "quote": "Rechnungsbetrag 1.881,81 €"
+   }
+  },
+  "112": {
+   "number": {
+    "value": "RE-2026-8451",
+    "quote": "Rechnungsnummer: RE-2026-8451"
+   },
+   "date": {
+    "value": "08.06.2026",
+    "quote": "Rechnungsdatum: 08.06.2026"
+   },
+   "net": {
+    "value": "7.239,00 EUR",
+    "quote": "Nettobetrag: 7.239,00 EUR"
+   },
+   "tax": {
+    "value": "1.375,41 EUR",
+    "quote": "USt 19 %: 1.375,41 EUR"
+   },
+   "gross": {
+    "value": "8.614,41 EUR",
+    "quote": "Gesamtbetrag: 8.614,41 EUR"
+   }
+  },
+  "113": {
+   "number": {
+    "value": "RE-2026-5882",
+    "quote": "Rechnungs-Nr.  RE-2026-5882"
+   },
+   "date": {
+    "value": "03.02.2026",
+    "quote": "Datum       03.02.2026"
+   },
+   "net": {
+    "value": "5.053,18",
+    "quote": "Netto        5.053,18"
+   },
+   "tax": {
+    "value": "848,88",
+    "quote": "USt          848,88"
+   },
+   "gross": {
+    "value": "5.902,06",
+    "quote": "Brutto     5.902,06"
+   }
+  },
+  "114": {
+   "number": {
+    "value": "RE-2026-9693",
+    "quote": "Rechnungs-Nr.: RE-2026-9693 | Kunden-Nr.: KD-98439 | Bestellung: B642376"
+   },
+   "date": {
+    "value": "22. Januar 2026",
+    "quote": "Ausgestellt am 22. Januar 2026, geliefert am 20.01.2026"
+   },
+   "net": {
+    "value": "2.310,02 €",
+    "quote": "Warenwert netto 2.310,02 €"
+   },
+   "tax": {
+    "value": "360,52 €",
+    "quote": "USt. zusammen 360,52 €"
+   },
+   "gross": {
+    "value": "2.670,54 €",
+    "quote": "Gesamtsumme inkl. USt. 2.670,54 €"
+   }
+  },
+  "115": {
+   "number": {
+    "value": "RE-2026-6561",
+    "quote": "Rechnung RE-2026-6561"
+   },
+   "date": {
+    "value": "27.09.2026",
+    "quote": "Datum: 27.09.2026 / Auftrag B164752 vom 26.09.2026"
+   },
+   "net": {
+    "value": "1201,14",
+    "quote": "Zwischensumme (netto) 1201,14"
+   },
+   "tax": {
+    "value": "228,22",
+    "quote": "Umsatzsteuer 19 % 228,22"
+   },
+   "gross": {
+    "value": "1429,36",
+    "quote": "Bruttobetrag 1429,36"
+   }
+  },
+  "116": {
+   "number": {
+    "value": "RE-2026-7941",
+    "quote": "RECHNUNG Nr. RE-2026-7941 vom 10. Mai 2026"
+   },
+   "date": {
+    "value": "10. Mai 2026",
+    "quote": "RECHNUNG Nr. RE-2026-7941 vom 10. Mai 2026"
+   },
+   "net": {
+    "value": "4.868,64 €",
+    "quote": "Summe netto 4.868,64 €"
+   },
+   "tax": {
+    "value": "925,04 €",
+    "quote": "zzgl. 19 % MwSt. 925,04 €"
+   },
+   "gross": {
+    "value": "5.793,68 €",
+    "quote": "Rechnungsbetrag 5.793,68 €"
+   }
+  },
+  "117": {
+   "number": {
+    "value": "RE-2026-6423",
+    "quote": "Rechnungsnummer: RE-2026-6423"
+   },
+   "date": {
+    "value": "20.07.2026",
+    "quote": "Rechnungsdatum: 20.07.2026"
+   },
+   "net": {
+    "value": "2.656,01 EUR",
+    "quote": "Nettobetrag: 2.656,01 EUR"
+   },
+   "tax": {
+    "value": "237,63 EUR",
+    "quote": "USt gesamt: 237,63 EUR"
+   },
+   "gross": {
+    "value": "2.893,64 EUR",
+    "quote": "Gesamtbetrag: 2.893,64 EUR"
+   }
+  },
+  "118": {
+   "number": {
+    "value": "RE-2026-1431",
+    "quote": "Rechnungs-Nr.  RE-2026-1431"
+   },
+   "date": {
+    "value": "12.01.2026",
+    "quote": "Datum       12.01.2026"
+   },
+   "net": {
+    "value": "2.821,54",
+    "quote": "Netto        2.821,54"
+   },
+   "tax": {
+    "value": "536,09",
+    "quote": "USt          536,09"
+   },
+   "gross": {
+    "value": "3.357,63",
+    "quote": "Brutto       3.357,63"
+   }
+  },
+  "119": {
+   "number": {
+    "value": "RE-2026-8013",
+    "quote": "Rechnungs-Nr.: RE-2026-8013 | Kunden-Nr.: KD-92663 | Bestellung: B355140"
+   },
+   "date": {
+    "value": "20. Juli 2026",
+    "quote": "Ausgestellt am 20. Juli 2026, geliefert am 19.07.2026"
+   },
+   "net": {
+    "value": "3.751,52 €",
+    "quote": "Warenwert netto 3.751,52 €"
+   },
+   "tax": {
+    "value": "712,79 €",
+    "quote": "daruf 19 % USt. 712,79 €"
+   },
+   "gross": {
+    "value": "4.464,31 €",
+    "quote": "Gesamtsumme inkl. USt. 4.464,31 €"
+   }
+  },
+  "120": {
+   "number": {
+    "value": "RE-2026-5115",
+    "quote": "Rechnung RE-2026-5115"
+   },
+   "date": {
+    "value": "05.06.2026",
+    "quote": "Datum: 05.06.2026 / Auftrag B492819 vom 04.06.2026"
+   },
+   "net": {
+    "value": "3001,14",
+    "quote": "Zwischensumme (netto) 3001,14"
+   },
+   "tax": {
+    "value": "570,22",
+    "quote": "Umsatzsteuer 19 % 570,22"
+   },
+   "gross": {
+    "value": "3571,36",
+    "quote": "Bruttobetrag 3571,36"
+   }
+  },
+  "121": {
+   "number": {
+    "value": "RE-2026-8076",
+    "quote": "RECHNUNG Nr. RE-2026-8076 vom 23. Juli 2026"
+   },
+   "date": {
+    "value": "23. Juli 2026",
+    "quote": "RECHNUNG Nr. RE-2026-8076 vom 23. Juli 2026"
+   },
+   "net": {
+    "value": "2.624,01 €",
+    "quote": "Summe netto 2.624,01 €"
+   },
+   "tax": {
+    "value": "440,99 €",
+    "quote": "MwSt. gesamt 440,99 €"
+   },
+   "gross": {
+    "value": "3.065,00 €",
+    "quote": "Rechnungsbetrag 3.065,00 €"
+   }
+  },
+  "122": {
+   "number": {
+    "value": "RE-2026-8375",
+    "quote": "Rechnungsnummer: RE-2026-8375"
+   },
+   "date": {
+    "value": "21.03.2026",
+    "quote": "Rechnungsdatum: 21.03.2026"
+   },
+   "net": {
+    "value": "7.128,96 EUR",
+    "quote": "Nettobetrag: 7.128,96 EUR"
+   },
+   "tax": {
+    "value": "1.354,50 EUR",
+    "quote": "USt 19 %: 1.354,50 EUR"
+   },
+   "gross": {
+    "value": "8.483,46 EUR",
+    "quote": "Gesamtbetrag: 8.483,46 EUR"
+   }
+  },
+  "123": {
+   "number": {
+    "value": "RE-2026-1850",
+    "quote": "Rechnungs-Nr.  RE-2026-1850"
+   },
+   "date": {
+    "value": "04.07.2026",
+    "quote": "Datum       04.07.2026"
+   },
+   "net": {
+    "value": "2.510,40",
+    "quote": "Netto        2.510,40"
+   },
+   "tax": {
+    "value": "441,30",
+    "quote": "USt          441,30"
+   },
+   "gross": {
+    "value": "2.951,70",
+    "quote": "Brutto       2.951,70"
+   }
+  },
+  "124": {
+   "number": {
+    "value": "RE-2026-7900",
+    "quote": "Rechnungs-Nr.: RE-2026-7900 | Kunden-Nr.: KD-12851 | Bestellung: B669434"
+   },
+   "date": {
+    "value": "13. März 2026",
+    "quote": "Ausgestellt am 13. März 2026, geliefert am 11.03.2026"
+   },
+   "net": {
+    "value": "3.894,49 €",
+    "quote": "Warenwert netto 3.894,49 €"
+   },
+   "tax": {
+    "value": "739,95 €",
+    "quote": "daruf 19 % USt. 739,95 €"
+   },
+   "gross": {
+    "value": "4.634,44 €",
+    "quote": "Gesamtsumme inkl. USt. 4.634,44 €"
+   }
+  },
+  "125": {
+   "number": {
+    "value": "RE-2026-6013",
+    "quote": "Rechnung RE-2026-6013"
+   },
+   "date": {
+    "value": "08.06.2026",
+    "quote": "Datum: 08.06.2026 / Auftrag B762540 vom 07.06.2026"
+   },
+   "net": {
+    "value": "3449,35",
+    "quote": "Zwischensumme (netto) 3449,35"
+   },
+   "tax": {
+    "value": "655,38",
+    "quote": "Umsatzsteuer 19 % 655,38"
+   },
+   "gross": {
+    "value": "4104,73",
+    "quote": "Bruttobetrag 4104,73"
+   }
+  },
+  "126": {
+   "number": {
+    "value": "RE-2026-2447",
+    "quote": "RECHNUNG Nr. RE-2026-2447 vom 8. November 2026"
+   },
+   "date": {
+    "value": "8. November 2026",
+    "quote": "RECHNUNG Nr. RE-2026-2447 vom 8. November 2026"
+   },
+   "net": {
+    "value": "5.444,12 €",
+    "quote": "Summe netto 5.444,12 €"
+   },
+   "tax": {
+    "value": "1.034,38 €",
+    "quote": "zzgl. 19 % MwSt. 1.034,38 €"
+   },
+   "gross": {
+    "value": "6.478,50 €",
+    "quote": "Rechnungsbetrag 6.478,50 €"
+   }
+  },
+  "127": {
+   "number": {
+    "value": "RE-2026-2018",
+    "quote": "Rechnungsnummer: RE-2026-2018"
+   },
+   "date": {
+    "value": "10.05.2026",
+    "quote": "Rechnungsdatum: 10.05.2026"
+   },
+   "net": {
+    "value": "2.443,39 EUR",
+    "quote": "Nettobetrag: 2.443,39 EUR"
+   },
+   "tax": {
+    "value": "453,05 EUR",
+    "quote": "USt gesamt: 453,05 EUR"
+   },
+   "gross": {
+    "value": "2.896,44 EUR",
+    "quote": "Gesamtbetrag: 2.896,44 EUR"
+   }
+  },
+  "128": {
+   "number": {
+    "value": "RE-2026-9839",
+    "quote": "Rechnungs-Nr.  RE-2026-9839"
+   },
+   "date": {
+    "value": "18.01.2026",
+    "quote": "Datum       18.01.2026"
+   },
+   "net": {
+    "value": "1.335,52",
+    "quote": "Netto        1.335,52"
+   },
+   "tax": {
+    "value": "253,75",
+    "quote": "USt          253,75"
+   },
+   "gross": {
+    "value": "1.589,27",
+    "quote": "Brutto       1.589,27"
+   }
+  },
+  "129": {
+   "number": {
+    "value": "RE-2026-5508",
+    "quote": "Rechnungs-Nr.: RE-2026-5508 | Kunden-Nr.: KD-84202 | Bestellung: B343322"
+   },
+   "date": {
+    "value": "6. Dezember 2026",
+    "quote": "Ausgestellt am 6. Dezember 2026, geliefert am 05.12.2026"
+   },
+   "net": {
+    "value": "5.950,67 €",
+    "quote": "Warenwert netto 5.950,67 €"
+   },
+   "tax": {
+    "value": "1.130,63 €",
+    "quote": "daruf 19 % USt. 1.130,63 €"
+   },
+   "gross": {
+    "value": "7.081,30 €",
+    "quote": "Gesamtsumme inkl. USt. 7.081,30 €"
+   }
+  },
+  "130": {
+   "number": {
+    "value": "RE-2026-6564",
+    "quote": "Rechnung RE-2026-6564"
+   },
+   "date": {
+    "value": "14.04.2026",
+    "quote": "Datum: 14.04.2026 / Auftrag B654533 vom 13.04.2026"
+   },
+   "net": {
+    "value": "3002,13",
+    "quote": "Zwischensumme (netto) 3002,13"
+   },
+   "tax": {
+    "value": "570,40",
+    "quote": "Umsatzsteuer 19 % 570,40"
+   },
+   "gross": {
+    "value": "3572,53",
+    "quote": "Bruttobetrag 3572,53"
+   }
+  },
+  "131": {
+   "number": {
+    "value": "RE-2026-4639",
+    "quote": "RECHNUNG Nr. RE-2026-4639 vom 14. Oktober 2026"
+   },
+   "date": {
+    "value": "14. Oktober 2026",
+    "quote": "RECHNUNG Nr. RE-2026-4639 vom 14. Oktober 2026"
+   },
+   "net": {
+    "value": "5.796,88 €",
+    "quote": "Summe netto 5.796,88 €"
+   },
+   "tax": {
+    "value": "1.101,41 €",
+    "quote": "zzgl. 19 % MwSt. 1.101,41 €"
+   },
+   "gross": {
+    "value": "6.898,29 €",
+    "quote": "Rechnungsbetrag 6.898,29 €"
+   }
+  },
+  "132": {
+   "number": {
+    "value": "RE-2026-8369",
+    "quote": "Rechnungsnummer: RE-2026-8369"
+   },
+   "date": {
+    "value": "27.09.2026",
+    "quote": "Rechnungsdatum: 27.09.2026"
+   },
+   "net": {
+    "value": "3.395,72 EUR",
+    "quote": "Nettobetrag: 3.395,72 EUR"
+   },
+   "tax": {
+    "value": "645,19 EUR",
+    "quote": "USt 19 %: 645,19 EUR"
+   },
+   "gross": {
+    "value": "4.040,91 EUR",
+    "quote": "Gesamtbetrag: 4.040,91 EUR"
+   }
+  },
+  "133": {
+   "number": {
+    "value": "RE-2026-5608",
+    "quote": "Rechnungs-Nr.  RE-2026-5608"
+   },
+   "date": {
+    "value": "22.12.2026",
+    "quote": "Datum       22.12.2026"
+   },
+   "net": {
+    "value": "5.603,48",
+    "quote": "Netto        5.603,48"
+   },
+   "tax": {
+    "value": "1.064,66",
+    "quote": "USt          1.064,66"
+   },
+   "gross": {
+    "value": "6.668,14",
+    "quote": "Brutto     6.668,14"
+   }
+  },
+  "134": {
+   "number": {
+    "value": "RE-2026-2809",
+    "quote": "Rechnungs-Nr.: RE-2026-2809 | Kunden-Nr.: KD-60855 | Bestellung: B334687"
+   },
+   "date": {
+    "value": "23. März 2026",
+    "quote": "Ausgestellt am 23. März 2026, geliefert am 21.03.2026"
+   },
+   "net": {
+    "value": "3.876,48 €",
+    "quote": "Warenwert netto 3.876,48 €"
+   },
+   "tax": {
+    "value": "736,53 €",
+    "quote": "daruf 19 % USt. 736,53 €"
+   },
+   "gross": {
+    "value": "4.613,01 €",
+    "quote": "Gesamtsumme inkl. USt. 4.613,01 €"
+   }
+  },
+  "135": {
+   "number": {
+    "value": "RE-2026-3498",
+    "quote": "Rechnung RE-2026-3498"
+   },
+   "date": {
+    "value": "17.05.2026",
+    "quote": "Datum: 17.05.2026 / Auftrag B767176 vom 15.05.2026"
+   },
+   "net": {
+    "value": "5149,04",
+    "quote": "Zwischensumme (netto) 5149,04"
+   },
+   "tax": {
+    "value": "978,32",
+    "quote": "Umsatzsteuer 19 % 978,32"
+   },
+   "gross": {
+    "value": "6127,36",
+    "quote": "Bruttobetrag 6127,36"
+   }
+  },
+  "136": {
+   "number": {
+    "value": "RE-2026-1946",
+    "quote": "RECHNUNG Nr. RE-2026-1946 vom 23. August 2026"
+   },
+   "date": {
+    "value": "23. August 2026",
+    "quote": "RECHNUNG Nr. RE-2026-1946 vom 23. August 2026"
+   },
+   "net": {
+    "value": "3.793,49 €",
+    "quote": "Summe netto 3.793,49 €"
+   },
+   "tax": {
+    "value": "720,76 €",
+    "quote": "zzgl. 19 % MwSt. 720,76 €"
+   },
+   "gross": {
+    "value": "4.514,25 €",
+    "quote": "Rechnungsbetrag 4.514,25 €"
+   }
+  },
+  "137": {
+   "number": {
+    "value": "RE-2026-9609",
+    "quote": "Rechnungsnummer: RE-2026-9609"
+   },
+   "date": {
+    "value": "15.09.2026",
+    "quote": "Rechnungsdatum: 15.09.2026"
+   },
+   "net": {
+    "value": "2.265,92 EUR",
+    "quote": "Nettobetrag: 2.265,92 EUR"
+   },
+   "tax": {
+    "value": "275,10 EUR",
+    "quote": "USt gesamt: 275,10 EUR"
+   },
+   "gross": {
+    "value": "2.541,02 EUR",
+    "quote": "Gesamtbetrag: 2.541,02 EUR"
+   }
+  },
+  "138": {
+   "number": {
+    "value": "RE-2026-3763",
+    "quote": "Rechnungs-Nr.  RE-2026-3763"
+   },
+   "date": {
+    "value": "10.03.2026",
+    "quote": "Datum       10.03.2026"
+   },
+   "net": {
+    "value": "4.382,15",
+    "quote": "Netto        4.382,15"
+   },
+   "tax": {
+    "value": "666,50",
+    "quote": "USt          666,50"
+   },
+   "gross": {
+    "value": "5.048,65",
+    "quote": "Brutto       5.048,65"
+   }
+  },
+  "139": {
+   "number": {
+    "value": "RE-2026-3442",
+    "quote": "Rechnungs-Nr.: RE-2026-3442 | Kunden-Nr.: KD-89626 | Bestellung: B966395"
+   },
+   "date": {
+    "value": "19. Juni 2026",
+    "quote": "Ausgestellt am 19. Juni 2026, geliefert am 17.06.2026"
+   },
+   "net": {
+    "value": "5.835,63 €",
+    "quote": "Warenwert netto 5.835,63 €"
+   },
+   "tax": {
+    "value": "871,40 €",
+    "quote": "USt. zusammen 871,40 €"
+   },
+   "gross": {
+    "value": "6.707,03 €",
+    "quote": "Gesamtsumme inkl. USt. 6.707,03 €"
+   }
+  },
+  "140": {
+   "number": {
+    "value": "RE-2026-9436",
+    "quote": "Rechnung RE-2026-9436"
+   },
+   "date": {
+    "value": "26.01.2026",
+    "quote": "Datum: 26.01.2026 / Auftrag B841062 vom 24.01.2026"
+   },
+   "net": {
+    "value": "1471,56",
+    "quote": "Zwischensumme (netto) 1471,56"
+   },
+   "tax": {
+    "value": "279,60",
+    "quote": "Umsatzsteuer 19 % 279,60"
+   },
+   "gross": {
+    "value": "1751,16",
+    "quote": "Bruttobetrag 1751,16"
+   }
+  },
+  "141": {
+   "number": {
+    "value": "RE-2026-1205",
+    "quote": "RECHNUNG Nr. RE-2026-1205 vom 25. August 2026"
+   },
+   "date": {
+    "value": "25. August 2026",
+    "quote": "RECHNUNG Nr. RE-2026-1205 vom 25. August 2026"
+   },
+   "net": {
+    "value": "1.998,69 €",
+    "quote": "Summe netto 1.998,69 €"
+   },
+   "tax": {
+    "value": "379,75 €",
+    "quote": "zzgl. 19 % MwSt. 379,75 €"
+   },
+   "gross": {
+    "value": "2.378,44 €",
+    "quote": "Rechnungsbetrag 2.378,44 €"
+   }
+  },
+  "142": {
+   "number": {
+    "value": "RE-2026-5796",
+    "quote": "Rechnungsnummer: RE-2026-5796"
+   },
+   "date": {
+    "value": "28.05.2026",
+    "quote": "Rechnungsdatum: 28.05.2026"
+   },
+   "net": {
+    "value": "4.837,31 EUR",
+    "quote": "Nettobetrag: 4.837,31 EUR"
+   },
+   "tax": {
+    "value": "919,09 EUR",
+    "quote": "USt 19 %: 919,09 EUR"
+   },
+   "gross": {
+    "value": "5.756,40 EUR",
+    "quote": "Gesamtbetrag: 5.756,40 EUR"
+   }
+  },
+  "143": {
+   "number": {
+    "value": "RE-2026-3273",
+    "quote": "Rechnungs-Nr.  RE-2026-3273"
+   },
+   "date": {
+    "value": "05.12.2026",
+    "quote": "Datum       05.12.2026"
+   },
+   "net": {
+    "value": "1.042,33",
+    "quote": "Netto        1.042,33"
+   },
+   "tax": {
+    "value": "198,04",
+    "quote": "USt          198,04"
+   },
+   "gross": {
+    "value": "1.240,37",
+    "quote": "Brutto       1.240,37"
+   }
+  },
+  "144": {
+   "number": {
+    "value": "RE-2026-3198",
+    "quote": "Rechnungs-Nr.: RE-2026-3198 | Kunden-Nr.: KD-39047 | Bestellung: B539920"
+   },
+   "date": {
+    "value": "18. Oktober 2026",
+    "quote": "Ausgestellt am 18. Oktober 2026, geliefert am 17.10.2026"
+   },
+   "net": {
+    "value": "3.092,23 €",
+    "quote": "Warenwert netto 3.092,23 €"
+   },
+   "tax": {
+    "value": "587,52 €",
+    "quote": "daruf 19 % USt. 587,52 €"
+   },
+   "gross": {
+    "value": "3.679,75 €",
+    "quote": "Gesamtsumme inkl. USt. 3.679,75 €"
+   }
+  },
+  "145": {
+   "number": {
+    "value": "RE-2026-9375",
+    "quote": "Rechnung RE-2026-9375"
+   },
+   "date": {
+    "value": "26.11.2026",
+    "quote": "Datum: 26.11.2026 / Auftrag B217884 vom 24.11.2026"
+   },
+   "net": {
+    "value": "2690,65",
+    "quote": "Zwischensumme (netto) 2690,65"
+   },
+   "tax": {
+    "value": "511,22",
+    "quote": "Umsatzsteuer 19 % 511,22"
+   },
+   "gross": {
+    "value": "3201,87",
+    "quote": "Bruttobetrag 3201,87"
+   }
+  },
+  "146": {
+   "number": {
+    "value": "RE-2026-9777",
+    "quote": "RECHNUNG Nr. RE-2026-9777 vom 4. April 2026"
+   },
+   "date": {
+    "value": "4. April 2026",
+    "quote": "RECHNUNG Nr. RE-2026-9777 vom 4. April 2026"
+   },
+   "net": {
+    "value": "5.666,00 €",
+    "quote": "Summe netto 5.666,00 €"
+   },
+   "tax": {
+    "value": "792,16 €",
+    "quote": "MwSt. gesamt 792,16 €"
+   },
+   "gross": {
+    "value": "6.458,16 €",
+    "quote": "Rechnungsbetrag 6.458,16 €"
+   }
+  },
+  "147": {
+   "number": {
+    "value": "RE-2026-8537",
+    "quote": "Rechnungsnummer: RE-2026-8537"
+   },
+   "date": {
+    "value": "08.11.2026",
+    "quote": "Rechnungsdatum: 08.11.2026"
+   },
+   "net": {
+    "value": "2.814,45 EUR",
+    "quote": "Nettobetrag: 2.814,45 EUR"
+   },
+   "tax": {
+    "value": "534,75 EUR",
+    "quote": "USt 19 %: 534,75 EUR"
+   },
+   "gross": {
+    "value": "3.349,20 EUR",
+    "quote": "Gesamtbetrag: 3.349,20 EUR"
+   }
+  },
+  "148": {
+   "number": {
+    "value": "RE-2026-9747",
+    "quote": "Rechnungs-Nr.  RE-2026-9747"
+   },
+   "date": {
+    "value": "18.11.2026",
+    "quote": "Datum       18.11.2026"
+   },
+   "net": {
+    "value": "2.306,76",
+    "quote": "Netto        2.306,76"
+   },
+   "tax": {
+    "value": "438,28",
+    "quote": "USt          438,28"
+   },
+   "gross": {
+    "value": "2.745,04",
+    "quote": "Brutto       2.745,04"
+   }
+  },
+  "149": {
+   "number": {
+    "value": "RE-2026-1770",
+    "quote": "Rechnungs-Nr.: RE-2026-1770 | Kunden-Nr.: KD-18027 | Bestellung: B416423"
+   },
+   "date": {
+    "value": "8. Oktober 2026",
+    "quote": "Ausgestellt am 8. Oktober 2026, geliefert am 07.10.2026"
+   },
+   "net": {
+    "value": "2.351,05 €",
+    "quote": "Warenwert netto 2.351,05 €"
+   },
+   "tax": {
+    "value": "427,61 €",
+    "quote": "USt. zusammen 427,61 €"
+   },
+   "gross": {
+    "value": "2.778,66 €",
+    "quote": "Gesamtsumme inkl. USt. 2.778,66 €"
+   }
+  },
+  "150": {
+   "number": {
+    "value": "RE-2026-6455",
+    "quote": "Rechnung RE-2026-6455"
+   },
+   "date": {
+    "value": "08.07.2026",
+    "quote": "Datum: 08.07.2026 / Auftrag B876347 vom 06.07.2026"
+   },
+   "net": {
+    "value": "3808,89",
+    "quote": "Zwischensumme (netto) 3808,89"
+   },
+   "tax": {
+    "value": "723,69",
+    "quote": "Umsatzsteuer 19 % 723,69"
+   },
+   "gross": {
+    "value": "4532,58",
+    "quote": "Bruttobetrag 4532,58"
+   }
+  },
+  "151": {
+   "number": {
+    "value": "RE-2026-2754",
+    "quote": "RECHNUNG Nr. RE-2026-2754 vom 18. Oktober 2026"
+   },
+   "date": {
+    "value": "18. Oktober 2026",
+    "quote": "RECHNUNG Nr. RE-2026-2754 vom 18. Oktober 2026"
+   },
+   "net": {
+    "value": "4.047,06 €",
+    "quote": "Summe netto 4.047,06 €"
+   },
+   "tax": {
+    "value": "768,94 €",
+    "quote": "zzgl. 19 % MwSt. 768,94 €"
+   },
+   "gross": {
+    "value": "4.816,00 €",
+    "quote": "Rechnungsbetrag 4.816,00 €"
+   }
+  },
+  "152": {
+   "number": {
+    "value": "RE-2026-1424",
+    "quote": "Rechnungsnummer: RE-2026-1424"
+   },
+   "date": {
+    "value": "22.01.2026",
+    "quote": "Rechnungsdatum: 22.01.2026"
+   },
+   "net": {
+    "value": "2.889,21 EUR",
+    "quote": "Nettobetrag: 2.889,21 EUR"
+   },
+   "tax": {
+    "value": "548,95 EUR",
+    "quote": "USt 19 %: 548,95 EUR"
+   },
+   "gross": {
+    "value": "3.438,16 EUR",
+    "quote": "Gesamtbetrag: 3.438,16 EUR"
+   }
+  },
+  "153": {
+   "number": {
+    "value": "RE-2026-5016",
+    "quote": "Rechnungs-Nr.  RE-2026-5016"
+   },
+   "date": {
+    "value": "16.10.2026",
+    "quote": "Datum       16.10.2026"
+   },
+   "net": {
+    "value": "4.106,69",
+    "quote": "Netto        4.106,69"
+   },
+   "tax": {
+    "value": "780,27",
+    "quote": "USt          780,27"
+   },
+   "gross": {
+    "value": "4.886,96",
+    "quote": "Brutto       4.886,96"
+   }
+  },
+  "154": {
+   "number": {
+    "value": "RE-2026-1792",
+    "quote": "Rechnungs-Nr.: RE-2026-1792 | Kunden-Nr.: KD-68552 | Bestellung: B649417"
+   },
+   "date": {
+    "value": "17. Mai 2026",
+    "quote": "Ausgestellt am 17. Mai 2026, geliefert am 16.05.2026"
+   },
+   "net": {
+    "value": "3.713,32 €",
+    "quote": "Warenwert netto 3.713,32 €"
+   },
+   "tax": {
+    "value": "543,76 €",
+    "quote": "USt. zusammen 543,76 €"
+   },
+   "gross": {
+    "value": "4.257,08 €",
+    "quote": "Gesamtsumme inkl. USt. 4.257,08 €"
+   }
+  },
+  "155": {
+   "number": {
+    "value": "RE-2026-1386",
+    "quote": "Rechnung RE-2026-1386"
+   },
+   "date": {
+    "value": "11.04.2026",
+    "quote": "Datum: 11.04.2026 / Auftrag B194197 vom 10.04.2026"
+   },
+   "net": {
+    "value": "6192,96",
+    "quote": "Zwischensumme (netto) 6192,96"
+   },
+   "tax": {
+    "value": "1176,66",
+    "quote": "Umsatzsteuer 19 % 1176,66"
+   },
+   "gross": {
+    "value": "7369,62",
+    "quote": "Bruttobetrag 7369,62"
+   }
+  },
+  "156": {
+   "number": {
+    "value": "RE-2026-6377",
+    "quote": "RECHNUNG Nr. RE-2026-6377 vom 26. September 2026"
+   },
+   "date": {
+    "value": "26. September 2026",
+    "quote": "RECHNUNG Nr. RE-2026-6377 vom 26. September 2026"
+   },
+   "net": {
+    "value": "5.431,38 €",
+    "quote": "Summe netto 5.431,38 €"
+   },
+   "tax": {
+    "value": "1.031,96 €",
+    "quote": "zzgl. 19 % MwSt. 1.031,96 €"
+   },
+   "gross": {
+    "value": "6.463,34 €",
+    "quote": "Rechnungsbetrag 6.463,34 €"
+   }
+  },
+  "157": {
+   "number": {
+    "value": "RE-2026-2483",
+    "quote": "Rechnungsnummer: RE-2026-2483"
+   },
+   "date": {
+    "value": "14.04.2026",
+    "quote": "Rechnungsdatum: 14.04.2026"
+   },
+   "net": {
+    "value": "1.023,77 EUR",
+    "quote": "Nettobetrag: 1.023,77 EUR"
+   },
+   "tax": {
+    "value": "194,52 EUR",
+    "quote": "USt 19 %: 194,52 EUR"
+   },
+   "gross": {
+    "value": "1.218,29 EUR",
+    "quote": "Gesamtbetrag: 1.218,29 EUR"
+   }
+  },
+  "158": {
+   "number": {
+    "value": "RE-2026-2055",
+    "quote": "Rechnungs-Nr.  RE-2026-2055"
+   },
+   "date": {
+    "value": "27.06.2026",
+    "quote": "Datum       27.06.2026"
+   },
+   "net": {
+    "value": "2.604,57",
+    "quote": "Netto        2.604,57"
+   },
+   "tax": {
+    "value": "494,87",
+    "quote": "USt          494,87"
+   },
+   "gross": {
+    "value": "3.099,44",
+    "quote": "Brutto       3.099,44"
+   }
+  },
+  "159": {
+   "number": {
+    "value": "RE-2026-5478",
+    "quote": "Rechnungs-Nr.: RE-2026-5478 | Kunden-Nr.: KD-97872 | Bestellung: B503948"
+   },
+   "date": {
+    "value": "25. August 2026",
+    "quote": "Ausgestellt am 25. August 2026, geliefert am 24.08.2026"
+   },
+   "net": {
+    "value": "4.226,57 €",
+    "quote": "Warenwert netto 4.226,57 €"
+   },
+   "tax": {
+    "value": "803,05 €",
+    "quote": "daruf 19 % USt. 803,05 €"
+   },
+   "gross": {
+    "value": "5.029,62 €",
+    "quote": "Gesamtsumme inkl. USt. 5.029,62 €"
+   }
+  },
+  "160": {
+   "number": {
+    "value": "RE-2026-8687",
+    "quote": "Rechnung RE-2026-8687"
+   },
+   "date": {
+    "value": "19.08.2026",
+    "quote": "Datum: 19.08.2026 / Auftrag B394219 vom 18.08.2026"
+   },
+   "net": {
+    "value": "5164,19",
+    "quote": "Zwischensumme (netto) 5164,19"
+   },
+   "tax": {
+    "value": "868,83",
+    "quote": "Umsatzsteuer gesamt 868,83"
+   },
+   "gross": {
+    "value": "6033,02",
+    "quote": "Bruttobetrag 6033,02"
+   }
+  }
+ }
+}
