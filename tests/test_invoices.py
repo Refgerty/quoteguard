@@ -128,6 +128,34 @@ def test_a_label_on_the_line_above_counts() -> None:
     assert "lieferdatum" in check(document, {**claims, "date": Claim("01.08.2026", "01.08.2026")})["date"][0]
 
 
+def test_a_quote_may_join_a_value_with_the_header_of_its_column() -> None:
+    joined = {**READ, "net": Claim("1.000,00", "Netto 1.000,00"), "date": Claim("03.08.2026", "Datum   03.08.2026")}
+    assert not any(check(TABLE, joined).values())
+    assert check(TABLE, {**READ, "net": Claim("1.190,00", "Netto 1.190,00")})["net"] == ["the quote is not in the document"]
+
+
+@pytest.mark.parametrize("table", [
+    "Netto      USt      Brutto\n--------------------------\n1.000,00   190,00   1.190,00",
+    "| Netto | USt | Brutto |\n|---|---|---|\n| 1.000,00 | 190,00 | 1.190,00 |",
+    "Netto\tUSt\tBrutto\n€ 1.000,00\tEUR 190,00\t1.190,00 €"])
+def test_tables_are_drawn_in_more_than_one_way(table: str) -> None:
+    found = check(table, {"net": Claim("1.000,00", "1.000,00"), "tax": Claim("190,00", "190,00"), "gross": Claim("1.190,00", "1.190,00")})
+    assert found["net"] == found["tax"] == found["gross"] == []
+
+
+def test_the_line_above_is_no_header_for_a_line_with_its_own_label() -> None:
+    document = "Kunde: Möbelhaus Schmidt\nRechnungsnummer: 26-73244\nLieferung an das Lager\nDatum: 03.08.2026"
+    claims = {"number": Claim("26-73244", "Rechnungsnummer: 26-73244"), "date": Claim("03.08.2026", "Datum: 03.08.2026")}
+    assert check(document, claims)["number"] == check(document, claims)["date"] == []
+
+
+def test_in_a_table_with_named_rows_the_header_and_the_name_both_count() -> None:
+    document = "Summen      Betrag\nNetto       1.000,00\nUSt         190,00\nBrutto      1.190,00"
+    found = check(document, {"net": Claim("1.000,00", "Netto 1.000,00"), "tax": Claim("190,00", "USt 190,00"),
+                             "gross": Claim("1.190,00", "Brutto 1.190,00")})
+    assert found["net"] == found["tax"] == found["gross"] == []
+
+
 @pytest.mark.parametrize(("tax", "gross", "accepted"), [
     ("0,00", "1.000,00", True), ("70,00", "1.070,00", True), ("190,00", "1.190,00", True), ("130,00", "1.130,00", True),
     ("30,00", "1.030,00", False), ("250,00", "1.250,00", False)])

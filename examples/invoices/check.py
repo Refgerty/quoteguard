@@ -25,6 +25,7 @@ MONTHS = {name: i for i, name in enumerate(("januar", "februar", "märz", "april
 TOKEN = re.compile(r"[^\W_]+")
 AMOUNT = re.compile(r"(?<![\d.,])-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}(?![\d,])")
 DATE = re.compile(r"\b\d{1,2}\.\s?\d{1,2}\.\s?\d{4}\b|\b\d{1,2}\.\s?(?:" + "|".join(MONTHS) + r")\s+\d{4}\b", re.I)
+BEFORE_AMOUNT = re.compile(r"(?:EUR|\W)*")
 CELL = re.compile(r"[^\s|]+(?: [^\s|]+)*")  # two spaces or a bar end a cell of a table
 NUMBER = re.compile(r"\b(?=[A-Z0-9/-]*\d)[A-Z0-9]+(?:[-/][A-Z0-9]+)*\b")
 SALES_TAX = r"\b(?:ust|mwst|umsatzsteuer|mehrwertsteuer)\b"
@@ -67,7 +68,7 @@ def _refusals(document: str, field: str, claim: Claim) -> list[str]:
     value = canonical(field, claim.value)
     if value is None:
         return [f"the value cannot be read: {claim.value!r}"]
-    places = list(_places(document, claim.quote))
+    places = list(_places(document, field, claim.quote))
     if not places:
         return ["the quote is not in the document"]
     labels = [label for start, end in places for at, label in _values(document, field, start, end) if at == value]
@@ -86,35 +87,56 @@ def _names(field: str, label: str) -> bool:
     return bool(re.search(NAMES[field], label)) and not re.search(OTHERS[field], label)
 
 
-def _places(document: str, quote: str) -> Iterator[tuple[int, int]]:
-    """Every place where the words of ``quote`` stand one after the other in ``document``."""
+def _places(document: str, field: str, quote: str) -> Iterator[tuple[int, int]]:
+    """Every place where the words of ``quote`` stand one after the other in ``document``. In a table a value may be
+    quoted together with the header of its column."""
     words = TOKEN.findall(quote.lower())
     tokens = list(TOKEN.finditer(document.lower()))
     texts = [token.group() for token in tokens]
     for i in range(len(texts) - len(words) + 1 if words else 0):
         if texts[i:i + len(words)] == words:
             yield tokens[i].start(), tokens[i + len(words) - 1].end()
+    for cell in (cell for cells in _rows(document, field) for cell in cells if cell.header):
+        if TOKEN.findall(f"{cell.header} {document[cell.start:cell.end]}".lower()) == words:
+            yield cell.start, cell.end
 
 
-def _values(document: str, field: str, start: int, end: int) -> Iterator[tuple[str | None, str]]:
-    """Each value between ``start`` and ``end`` with its label: the header of its column, if there is one, and the
-    words of its line since the value before it."""
-    pattern = {"number": NUMBER, "date": DATE}.get(field, AMOUNT)
+@dataclass(frozen=True)
+class _Cell:
+    start: int
+    end: int
+    header: str  # empty without one
+
+
+def _rows(document: str, field: str) -> Iterator[list[_Cell]]:
+    """The cells of every line that holds a value of this kind, each with the header above it. A line without such a
+    value may be the header of what follows, as long as the number of cells stays the same."""
     header: list[str] = []
-    for line in re.finditer(r"[^\n]*\S[^\n]*", document):
+    for line in re.finditer(r"[^\n]*\w[^\n]*", document):  # a line of dashes is no line
         cells = list(CELL.finditer(document, line.start(), line.end()))
-        if not pattern.search(line.group()):
-            header = [cell.group() for cell in cells]  # no value here: perhaps the header of what follows
+        if not _pattern(field).search(line.group()):
+            header = [cell.group() for cell in cells]
             continue
         if len(cells) != len(header):
             header = []
-        label_from = line.start()
-        for match in pattern.finditer(document, line.start(), line.end()):
+        yield [_Cell(cell.start(), cell.end(), header[i] if header else "") for i, cell in enumerate(cells)]
+
+
+def _values(document: str, field: str, start: int, end: int) -> Iterator[tuple[str | None, str]]:
+    """Each value between ``start`` and ``end`` with its label: the words of its line since the value before it, and the
+    header of its column when nothing else stands in its cell."""
+    for cells in _rows(document, field):
+        label_from = cells[0].start
+        for match in _pattern(field).finditer(document, cells[0].start, cells[-1].end):
             if start <= match.start() and match.end() <= end:
-                column = sum(cell.start() <= match.start() for cell in cells) - 1
-                above = header[column] if header else ""
+                cell = [cell for cell in cells if cell.start <= match.start()][-1]
+                above = cell.header if BEFORE_AMOUNT.fullmatch(document, cell.start, match.start()) else ""
                 yield canonical(field, match.group()), f"{above} {document[label_from:match.start()]}".lower()
             label_from = match.end()
+
+
+def _pattern(field: str) -> re.Pattern[str]:
+    return {"number": NUMBER, "date": DATE}.get(field, AMOUNT)
 
 
 def _amount(text: str) -> str | None:
