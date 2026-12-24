@@ -93,3 +93,5 @@ python examples/invoices/run.py --model llama3.2:3b                          # a
 
 [write_layouts.py](write_layouts.py) let the model write the layouts, ten at a time. Nobody picked: the first text with all
 five placeholders was kept. The older versions of the check are in the history of `check.py`.
+
+The code and the tests were written with Claude Code.
