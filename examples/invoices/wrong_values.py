@@ -4,12 +4,13 @@ Models make few mistakes, so their answers say little about the check. This asks
 every number and every date of the document as the invoice number and the invoice date, and every three amounts that add
 up as net, tax and gross. Each comes with a quote that is really there, once the whole line, once the value alone.
 
-    python examples/invoices/wrong_values.py          # no model needed
+    python examples/invoices/wrong_values.py          # no model needed; exit code 1 if anything gets through
 """
 
 from __future__ import annotations
 
 import re
+import sys
 from collections.abc import Iterator
 from decimal import Decimal
 from itertools import product
@@ -58,17 +59,20 @@ def refused(invoice: Invoice) -> list[str]:
     return [field for field, reasons in check(invoice.text, right).items() if reasons]
 
 
-def main() -> None:
+def main() -> int:
+    holes = 0
     print("| layouts | wrong readings | let through | right readings | refused |\n|---|---|---|---|---|")
     for name, make in SETS.items():
         invoices = [make(seed) for seed in SEEDS]
         results = [let_through(invoice) for invoice in invoices]
+        holes += sum(len(passed) for _, passed in results)
         print(f"| {name} | {sum(tried for tried, _ in results)} | {sum(len(passed) for _, passed in results)} "
               f"| {len(invoices) * len(FIELDS)} | {sum(len(refused(invoice)) for invoice in invoices)} |", flush=True)
         for invoice, (_, passed) in zip(invoices, results):
             for claims in passed[:3]:
                 print(f"    {invoice.seed} {invoice.layout}: {claims}")
+    return min(holes, 1)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

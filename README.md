@@ -169,7 +169,7 @@ environment, and on a transcript you are not allowed to send anywhere.
 
 ```bash
 pip install -e .
-pytest        # 30 tests
+pytest        # 205 tests
 ```
 
 Python 3.9+. No runtime dependencies.
@@ -183,6 +183,10 @@ passes. That is a different problem.
 
 Built for call transcripts, works on any speaker-attributed source: chat logs,
 interview notes, meeting minutes, support tickets.
+
+The same idea works for documents. In [examples/invoices](examples/invoices) a
+local model reads German invoices, and code confirms every field or sends it to
+a person, with the reason.
 
 ## License
 

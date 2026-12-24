@@ -337,3 +337,12 @@ def test_a_right_reading_that_nobody_can_confirm_is_counted() -> None:
     truth = {"number": "RE-2026-4839", "date": "2026-08-03", "net": "1100.00", "tax": "197.00", "gross": "1297.00"}
     invoice = Invoice(1, "", RATES.replace("Rechnung", "Dokument").replace("Netto", "Ware"), truth)
     assert wrong_values.refused(invoice) == ["number", "date", "net"]
+
+
+def test_a_hole_in_the_check_ends_with_an_error_code(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr(wrong_values, "SETS", {"own": make})
+    monkeypatch.setattr(wrong_values, "SEEDS", range(101, 103))
+    assert wrong_values.main() == 0
+    monkeypatch.setattr(wrong_values, "check", lambda document, claims: {field: [] for field in claims})
+    assert wrong_values.main() == 1
+    assert "| own |" in capsys.readouterr().out

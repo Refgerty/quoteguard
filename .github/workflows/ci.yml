@@ -29,5 +29,9 @@ jobs:
             --transcript examples/call.json \
             --judge examples/judge_answer.txt \
             --speaker customer || test $? -eq 1
+      - name: Invoice example counts the saved answers
+        run: python examples/invoices/run.py --answers examples/invoices/answers/*.json
+      - name: Invoice check lets no wrong value through
+        run: python examples/invoices/wrong_values.py
       - name: Scale benchmark runs
         run: python bench/scale.py
