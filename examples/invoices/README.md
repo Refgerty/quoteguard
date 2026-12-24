@@ -29,7 +29,7 @@ No model checks another model here. [check.py](check.py) is about 200 lines with
 
 ## What two local models read
 
-Each model read 180 invented invoices with five fields each, sixty of every kind. "Confirmed" are the invoices where
+Each model read 240 invented invoices with five fields each, sixty of every kind. "Confirmed" are the invoices where
 code confirmed all five fields, so nobody has to look at them.
 
 | invoices | model | read wrong | of these caught | right but refused | confirmed |
@@ -41,6 +41,7 @@ code confirmed all five fields, so nobody has to look at them.
 | 10 with tables | Llama 3.2 3B | 0 | 0 | 53 | 41 of 60 |
 |  | Gemma 4 12B | 0 | 0 | 24 | 49 of 60 |
 | 10 with traps | Llama 3.2 3B | 0 | 0 | 6 | 54 of 60 |
+|  | Gemma 4 12B | 0 | 0 | 0 | 60 of 60 |
 
 Every wrong value was caught, and every confirmed invoice was right. Of the 104 right fields that were refused, 98 had a bad
 quote: only the header of the column, or words that are not in the document. In the other 6 a second amount was wrong. The
@@ -48,7 +49,7 @@ code does not guess what the model meant.
 
 ## What the check would let through
 
-The models made 28 mistakes in 2,100 fields. All of them were caught, and that says little about the check: there
+The models made 28 mistakes in 2,400 fields. All of them were caught, and that says little about the check: there
 were not many. So [wrong_values.py](wrong_values.py) tries all the mistakes there are. It puts every other number and
 date of the invoice in the place of the right one, and every other three amounts that add up. Each time with a quote that
 really is in the document.
