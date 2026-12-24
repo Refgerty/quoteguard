@@ -1,7 +1,7 @@
 """Let a local model read the invented invoices, check every field with code, and count both.
 
     python examples/invoices/run.py --model llama3.2:3b          # asks Ollama on this machine
-    python examples/invoices/run.py --answers examples/invoices/answers/llama3.2-3b.json   # no model needed
+    python examples/invoices/run.py --answers examples/invoices/answers/*.json   # no model needed
 """
 
 from __future__ import annotations
@@ -23,8 +23,10 @@ OLLAMA = "http://127.0.0.1:11434/api/chat"
 ANSWERS = Path(__file__).with_name("answers")
 SEEDS = range(101, 161)
 SETS: dict[str, Callable[[int], Invoice]] = {"own": make, "plain": partial(written, path=LAYOUTS / "plain.json"),
-                                             "table": partial(written, path=LAYOUTS / "table.json")}
+                                             "table": partial(written, path=LAYOUTS / "table.json"),
+                                             "traps": partial(written, path=LAYOUTS / "traps.json")}
 TIMEOUT_S = 600
+MAX_TOKENS = 1500  # an answer has about 300; a small model can repeat itself without an end
 TASK = """Du liest eine deutsche Rechnung und gibst fünf Felder zurück:
 number = Rechnungsnummer, date = Rechnungsdatum, net = Summe netto, tax = Summe der Umsatzsteuer, gross = Gesamtbetrag mit Umsatzsteuer.
 Zu jedem Feld gehören zwei Angaben: value ist der Wert, so wie er in der Rechnung steht. quote ist die ganze Zeile, in der er steht, Wort für Wort.
@@ -57,7 +59,8 @@ class Tally:
 
 
 def chat(model: str, task: str, seed: int = 1, temperature: float = 0, schema: dict | None = None) -> str:
-    body = {"model": model, "stream": False, "think": False, "options": {"temperature": temperature, "seed": seed},
+    body = {"model": model, "stream": False, "think": False, "options": {"temperature": temperature, "seed": seed,
+                                                                    "num_predict": MAX_TOKENS},
             "messages": [{"role": "user", "content": task}], **({"format": schema} if schema else {})}
     request = urllib.request.Request(OLLAMA, json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
@@ -65,7 +68,29 @@ def chat(model: str, task: str, seed: int = 1, temperature: float = 0, schema: d
 
 
 def ask(model: str, invoice: Invoice) -> dict[str, dict[str, str]]:
-    return json.loads(chat(model, TASK + invoice.text, schema=SCHEMA))
+    """The five claims, or none if the answer broke off: then every field is missing and goes to a person."""
+    try:
+        return json.loads(chat(model, TASK + invoice.text, schema=SCHEMA))
+    except ValueError:
+        return {}
+
+
+def collect(model: str, name_of_set: str, out: Path) -> None:
+    """Ask for every invoice. Each answer is saved at once, so a run that was cut off goes on where it stopped."""
+    part = out.with_suffix(".part")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    saved = json.loads(part.read_text(encoding="utf-8")) if part.exists() else {
+        "model": model, "set": name_of_set, "seconds": 0, "answers": {}}
+    for seed in map(str, SEEDS):
+        if seed in saved["answers"]:
+            continue
+        started = time.monotonic()
+        answer = ask(model, SETS[name_of_set](int(seed)))
+        saved = {**saved, "seconds": round(saved["seconds"] + time.monotonic() - started, 1),
+                 "answers": {**saved["answers"], seed: answer}}
+        part.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"\r{len(saved['answers'])} of {len(SEEDS)}", end="", flush=True)
+    part.replace(out)
 
 
 def claims_of(answer: dict) -> dict[str, Claim]:
@@ -87,7 +112,7 @@ def table(answers: dict[int, dict], name_of_set: str) -> str:
 
 def _kind(name_of_set: str, invoice: Invoice) -> str:
     if name_of_set != "own":
-        return {"plain": "by a model", "table": "by a model, with tables"}[name_of_set]
+        return {"plain": "by a model", "table": "by a model, with tables", "traps": "by a model, with traps"}[name_of_set]
     return "mine, in view while writing the check" if invoice.layout in KNOWN else "mine, only measured"
 
 
@@ -99,23 +124,16 @@ def count(path: Path) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", default="llama3.2:3b")
-    parser.add_argument("--set", choices=SETS, default="own", help="my own five layouts, or ten a model wrote")
+    parser.add_argument("--set", choices=SETS, default="own", help="my own five layouts, or ten that a model wrote")
     parser.add_argument("--answers", type=Path, nargs="+", help="count the answers of earlier runs instead of asking a model")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if args.answers:
         print("\n\n".join(f"{path.stem}\n\n{count(path)}" for path in args.answers))
         return
-    started, answers = time.monotonic(), {}
-    for seed in SEEDS:
-        answers[seed] = ask(args.model, SETS[args.set](seed))
-        print(f"\r{len(answers)} of {len(SEEDS)}", end="", flush=True)
-    seconds = round(time.monotonic() - started, 1)
     out = args.out or ANSWERS / f"{re.sub('[:/]', '-', args.model)}-{args.set}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    saved = {"model": args.model, "set": args.set, "seconds": seconds, "answers": answers}
-    out.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"\r{args.model}, {seconds:.0f} s, answers in {out}\n\n{count(out)}")
+    collect(args.model, args.set, out)
+    print(f"\r{args.model}, answers in {out}\n\n{count(out)}")
 
 
 if __name__ == "__main__":

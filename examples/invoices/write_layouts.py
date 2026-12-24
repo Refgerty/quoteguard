@@ -22,7 +22,13 @@ TABLE = ("ein Elektriker", "ein Buchverlag", "ein Catering-Service", "ein Ingeni
 IN_TABLES = """Rechnungsnummer, Rechnungsdatum und Kundennummer stehen in einer Tabelle mit Spaltenüberschriften,
 die Summen am Ende auch: oben die Namen der Spalten, darunter die Werte.
 """
-FORMS = {"plain": (PLAIN, ""), "table": (TABLE, IN_TABLES)}
+TRAPS = ("ein Dachdecker", "eine Werbeagentur", "ein Autohaus", "ein Reinigungsdienst für Praxen", "ein Schlüsseldienst",
+         "ein Veranstaltungstechniker", "eine Baumschule", "ein Übersetzungsbüro", "ein Küchenstudio", "ein Fitnessstudio")
+WITH_TRAPS = """Im Text stehen außerdem Angaben, die man leicht verwechselt, mindestens vier davon: ein Angebot oder ein Vertrag
+mit Nummer und Datum, eine frühere Rechnung mit Nummer und Datum, ein Leistungszeitraum, eine Anzahlung mit Datum und Betrag,
+Skonto mit Datum und Betrag, Positionen mit eigenem Datum, ein Kassenzeichen, eine Projektnummer.
+"""
+FORMS = {"plain": (PLAIN, ""), "table": (TABLE, IN_TABLES), "traps": (TRAPS, WITH_TRAPS)}
 TASK = """Schreibe den Text einer deutschen Rechnung, so wie er aussieht, wenn man ihn aus einem PDF kopiert.
 Die Rechnung schreibt {trade}. Der Aufbau soll typisch für diese Branche sein.
 {form}Erfinde Firma, Kunde, Kundennummer, Bestellung, Lieferdatum, Zahlungsziel und Positionen mit Preisen und 19 % Umsatzsteuer.

@@ -4,8 +4,8 @@ A model gives a value and quotes the place it read it from. Code asks four thing
 
 1. Is the quote in the document, word for word?
 2. Is the value in the quote?
-3. Does its label name this field? A delivery date is a real date, and still the wrong one.
-4. Do the amounts add up, and is each the largest with its label? One tax rate of two adds up as well.
+3. Does its label name this field, in words from a short list? A delivery date is a real date, and still the wrong one.
+4. Is it the only number, the only date with such a label? Do net and tax add up to the largest amount in the document?
 
 A field that fails one of them goes to a person.
 """
@@ -28,14 +28,9 @@ DATE = re.compile(r"\b\d{1,2}\.\s?\d{1,2}\.\s?\d{4}\b|\b\d{1,2}\.\s?(?:" + "|".j
 BEFORE_AMOUNT = re.compile(r"(?:EUR|\W)*")
 CELL = re.compile(r"[^\s|]+(?: [^\s|]+)*")  # two spaces or a bar end a cell of a table
 NUMBER = re.compile(r"\b(?=[A-Z0-9/-]*\d)[A-Z0-9]+(?:[-/][A-Z0-9]+)*\b")
-SALES_TAX = r"\b(?:ust|mwst|umsatzsteuer|mehrwertsteuer)\b"
-
-# What the words before a value say about it: they must name the field and nothing that is easily taken for it.
-NAMES = {"number": r"rechnung|\brg\b|beleg", "date": r"datum|\bvom\b|\bam\b|\bden\b", "net": r"netto|zwischensumme",
-         "tax": SALES_TAX, "gross": r"brutto|gesamt|rechnungsbetrag|endbetrag|zu zahlen"}
-OTHERS = {"number": r"kunde|bestell|auftrag|steuer|liefer", "date": r"liefer|leistung|bestell|auftrag|fällig|zahl|\bbis\b",
-          "net": r"brutto|inkl", "tax": r"netto|brutto|inkl",
-          "gross": r"netto|skonto|anzahlung|\bnoch\b|\brest|(?<!inkl\. )(?<!inkl )" + SALES_TAX}
+GOES_ON = re.compile(r"(?: ?[-/.] ?| )\d")  # 2026 / 1234
+CODE = re.compile(r"[\w/-]*\d[\w/-]*")  # says nothing in a label
+WORD = re.compile(r"[a-zäöüß]+")
 
 
 @dataclass(frozen=True)
@@ -44,15 +39,35 @@ class Claim:
     quote: str
 
 
+# The words that may stand before a value. A list of the wrong ones would never be complete, so this is the list of the
+# right ones, and any other word sends the field to a person. Three groups for each field:
+#   1. names it if the rest of its cell is known: "Kunde: Seitz | Rechnungsdatum: 3.8.2026"
+#   2. names it if the rest of the line is known: "Datum" can be the date of anything
+#   3. says nothing either way
+SALES_TAX, SUM = "ust mwst umsatzsteuer mehrwertsteuer", "summe betrag beträge gesamt eur euro "
+LABELS = {
+    "number": ("rechnungsnummer rechnungsnr", "rechnung rechnungs rg", "nr nummer"),
+    "date": ("rechnungsdatum", "datum ausgestellt rechnung", "vom am den nr nummer rechnungs rechnungsnummer rechnungsnr"),
+    "net": ("", "netto nettobetrag nettosumme zwischensumme", SUM + "warenwert"),
+    "tax": ("", SALES_TAX, SUM + "zusammen zzgl zuzüglich darauf"),
+    "gross": ("", "brutto bruttobetrag gesamt gesamtbetrag gesamtsumme rechnungsbetrag endbetrag zahlen",
+              SUM + "inkl zu bis " + SALES_TAX)}
+
+
 def check(document: str, claims: Mapping[str, Claim]) -> dict[str, list[str]]:
     """For every field the reasons to refuse it; an empty list means code confirmed it."""
     found = {field: _refusals(document, field, claims.get(field, Claim("", ""))) for field in FIELDS}
     if not any(found[field] for field in AMOUNTS):
-        net, tax, gross = (Decimal(canonical(field, claims[field].value) or 0) for field in AMOUNTS)
-        if net + tax != gross or not _is_sales_tax(net, tax):
-            for field in AMOUNTS:  # one of them is wrong, and nobody knows which
-                found[field].append(f"the amounts do not add up: {net} + {tax}, {gross}")
+        reasons = _doubts_about_the_sum(document, *(Decimal(canonical(field, claims[field].value) or 0) for field in AMOUNTS))
+        found |= {field: reasons for field in AMOUNTS}  # one of them is wrong, and nobody knows which
     return found
+
+
+def _doubts_about_the_sum(document: str, net: Decimal, tax: Decimal, gross: Decimal) -> list[str]:
+    if net + tax != gross or not _is_sales_tax(net, tax):
+        return [f"the amounts do not add up: {net} + {tax}, {gross}"]
+    largest = max((abs(Decimal(canonical("gross", amount) or 0)) for amount in AMOUNT.findall(document)))
+    return [f"the document has a larger amount: {largest}"] if largest > abs(gross) else []
 
 
 def canonical(field: str, text: str) -> str | None:
@@ -75,16 +90,21 @@ def _refusals(document: str, field: str, claim: Claim) -> list[str]:
     if not labels:
         return ["the quote holds another value"]
     if not any(_names(field, label) for label in labels):
-        return [f"the label does not say {field}: {' '.join(labels[0].split())[-40:]!r}"]
-    if field in AMOUNTS:
-        amounts = [Decimal(at) for at, label in _values(document, field, 0, len(document)) if at and _names(field, label)]
-        if (largest := max(amounts, key=abs)) != Decimal(value):
-            return [f"the document has a larger amount with this label: {largest}"]
+        return [f"the label does not say {field}: {' '.join(labels[0].line.lower().split())[-40:]!r}"]
+    others = {at for at, label in _values(document, field, 0, len(document)) if at and _names(field, label)} - {value}
+    if others and field not in AMOUNTS:
+        return [f"the document has another {field} with such a label: {min(others)}"]
     return []
 
 
-def _names(field: str, label: str) -> bool:
-    return bool(re.search(NAMES[field], label)) and not re.search(OTHERS[field], label)
+def _names(field: str, label: _Label) -> bool:
+    own, general, neutral = (set(words.split()) for words in LABELS[field])
+
+    def fits(text: str, names: set[str]) -> bool:
+        words = set(WORD.findall(CODE.sub(" ", text.lower())))
+        return bool(words & names) and words <= own | general | neutral
+
+    return fits(label.cell, own) or fits(label.line, own | general)
 
 
 def _places(document: str, field: str, quote: str) -> Iterator[tuple[int, int]]:
@@ -110,9 +130,12 @@ class _Cell:
 
 def _rows(document: str, field: str) -> Iterator[list[_Cell]]:
     """The cells of every line that holds a value of this kind, each with the header above it. A line without such a
-    value may be the header of what follows, as long as the number of cells stays the same."""
+    value may be the header of what follows, until an empty line or a line with another number of cells."""
     header: list[str] = []
-    for line in re.finditer(r"[^\n]*\w[^\n]*", document):  # a line of dashes is no line
+    for line in re.finditer(r"^.*$", document, re.M):
+        if not re.search(r"\w", line.group()):  # an empty line ends a table, a line of dashes does not
+            header = header if line.group().strip() else []
+            continue
         cells = list(CELL.finditer(document, line.start(), line.end()))
         if not _pattern(field).search(line.group()):
             header = [cell.group() for cell in cells]
@@ -122,17 +145,31 @@ def _rows(document: str, field: str) -> Iterator[list[_Cell]]:
         yield [_Cell(cell.start(), cell.end(), header[i] if header else "") for i, cell in enumerate(cells)]
 
 
-def _values(document: str, field: str, start: int, end: int) -> Iterator[tuple[str | None, str]]:
-    """Each value between ``start`` and ``end`` with its label: the words of its line since the value before it, and the
-    header of its column when nothing else stands in its cell."""
+@dataclass(frozen=True)
+class _Label:
+    line: str  # the words since the value before it
+    cell: str  # those of them in its own cell; the header of the column belongs to both if nothing else stands there
+
+
+def _values(document: str, field: str, start: int, end: int) -> Iterator[tuple[str | None, _Label]]:
+    """Each value between ``start`` and ``end`` with its label."""
     for cells in _rows(document, field):
+        dates = [date.span() for date in DATE.finditer(document, cells[0].start, cells[-1].end)]
         label_from = cells[0].start
         for match in _pattern(field).finditer(document, cells[0].start, cells[-1].end):
             if start <= match.start() and match.end() <= end:
                 cell = [cell for cell in cells if cell.start <= match.start()][-1]
                 above = cell.header if BEFORE_AMOUNT.fullmatch(document, cell.start, match.start()) else ""
-                yield canonical(field, match.group()), f"{above} {document[label_from:match.start()]}".lower()
+                value = None if field == "number" and _is_part(document, match, dates) else canonical(field, match.group())
+                yield value, _Label(*(f"{above} {document[at:match.start()]}" for at in (label_from, max(label_from, cell.start))))
             label_from = match.end()
+
+
+def _is_part(document: str, number: re.Match[str], dates: list[tuple[int, int]]) -> bool:
+    """Is it a piece of a date, or does the number go on, as in 2026 / 1234?"""
+    goes_on = GOES_ON.match(document, number.end())
+    return any(start <= number.start() < end for start, end in dates) or (
+        bool(goes_on) and not any(start == goes_on.end() - 1 for start, _ in dates))
 
 
 def _pattern(field: str) -> re.Pattern[str]:
